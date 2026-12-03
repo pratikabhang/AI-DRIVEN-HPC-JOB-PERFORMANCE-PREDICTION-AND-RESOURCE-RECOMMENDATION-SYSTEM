@@ -1,33 +1,31 @@
-# AI-Driven HPC Job Performance Prediction and Intelligent Resource Recommendation System
+# AI-Driven HPC Job Performance Prediction and Resource Recommendation System
 
-\<p align="center">
-&#x20; \<img src="[https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,45:1D4ED8,100:06B6D4&height=220&section=header&text=AI%20Driven%20HPC&fontSize=46&fontColor=FFFFFF&fontAlignY=38&desc=Job%20Performance%20Prediction%20%7C%20Intelligent%20Resource%20Optimization&descAlignY=60&descSize=15](https://capsule-render.vercel.app/api?type=waving\&color=0:0F172A,45:1D4ED8,100:06B6D4\&height=220\&section=header\&text=AI%20Driven%20HPC\&fontSize=46\&fontColor=FFFFFF\&fontAlignY=38\&desc=Job%20Performance%20Prediction%20%7C%20Intelligent%20Resource%20Optimization\&descAlignY=60\&descSize=15)" width="100%" alt="AI-driven HPC project banner">
-\</p>
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:1D4ED8,100:06B6D4&height=190&section=header&text=AI%20%2B%20HPC&fontSize=48&fontColor=FFFFFF&fontAlignY=38&desc=Intelligent%20Job%20Analysis%20%7C%20Performance%20Prediction%20%7C%20Resource%20Optimization&descAlignY=62&descSize=14" alt="AI-driven HPC project banner" width="100%">
+</p>
 
-\<p align="center">
-&#x20; \<strong>Artificial Intelligence | Machine Learning | High-Performance Computing | Parallel Computing | Resource Optimization\</strong>
-\</p>
+<p align="center">
+  <strong>Artificial Intelligence | Machine Learning | High-Performance Computing | Slurm | Linux</strong>
+</p>
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/OS-Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white](https://img.shields.io/badge/OS-Ubuntu-E95420?style=for-the-badge\&logo=ubuntu\&logoColor=white)" alt="Ubuntu">
-&#x20; \<img src="[https://img.shields.io/badge/HPC-Slurm-0891B2?style=for-the-badge](https://img.shields.io/badge/HPC-Slurm-0891B2?style=for-the-badge)" alt="Slurm">
-&#x20; \<img src="[https://img.shields.io/badge/Language-Python-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Language-Python-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" alt="Python">
-&#x20; \<img src="[https://img.shields.io/badge/Parallel-OpenMP%20%7C%20MPI-0EA5E9?style=for-the-badge](https://img.shields.io/badge/Parallel-OpenMP%20%7C%20MPI-0EA5E9?style=for-the-badge)" alt="Parallel computing">
-&#x20; \<img src="[https://img.shields.io/badge/AI-Machine%20Learning-8B5CF6?style=for-the-badge](https://img.shields.io/badge/AI-Machine%20Learning-8B5CF6?style=for-the-badge)" alt="Machine learning">
-&#x20; \<img src="[https://img.shields.io/badge/GPU-CUDA-76B900?style=for-the-badge&logo=nvidia&logoColor=white](https://img.shields.io/badge/GPU-CUDA-76B900?style=for-the-badge\&logo=nvidia\&logoColor=white)" alt="CUDA">
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Domain-High%20Performance%20Computing-2563EB?style=for-the-badge" alt="HPC">
+  <img src="https://img.shields.io/badge/AI-Machine%20Learning-7C3AED?style=for-the-badge" alt="Machine Learning">
+  <img src="https://img.shields.io/badge/Workload%20Manager-Slurm-0891B2?style=for-the-badge" alt="Slurm">
+  <img src="https://img.shields.io/badge/OS-Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Ubuntu">
+</p>
 
-\<p align="center">
-&#x20; \<a href="[https://github.com/pratikabhang/AI-DRIVEN-HPC-JOB-PERFORMANCE-PREDICTION-AND-RESOURCE-RECOMMENDATION-SYSTEM](https://github.com/pratikabhang/AI-DRIVEN-HPC-JOB-PERFORMANCE-PREDICTION-AND-RESOURCE-RECOMMENDATION-SYSTEM)">
-&#x20;   \<img src="[https://img.shields.io/badge/GitHub-Project%20Repository-181717?style=flat&logo=github](https://img.shields.io/badge/GitHub-Project%20Repository-181717?style=flat\&logo=github)" alt="GitHub repository">
-&#x20; \</a>
-&#x20; \<a href="[https://slurm.schedmd.com/](https://slurm.schedmd.com/)">
-&#x20;   \<img src="[https://img.shields.io/badge/Workload%20Manager-Slurm-0891B2?style=flat](https://img.shields.io/badge/Workload%20Manager-Slurm-0891B2?style=flat)" alt="Slurm">
-&#x20; \</a>
-&#x20; \<a href="[https://scikit-learn.org/](https://scikit-learn.org/)">
-&#x20;   \<img src="[https://img.shields.io/badge/ML-Scikit--learn-F7931E?style=flat&logo=scikitlearn&logoColor=white](https://img.shields.io/badge/ML-Scikit--learn-F7931E?style=flat\&logo=scikitlearn\&logoColor=white)" alt="Scikit-learn">
-&#x20; \</a>
-\</p>
+<p align="center">
+  <a href="https://github.com/pratikabhang/AI-DRIVEN-HPC-JOB-PERFORMANCE-PREDICTION-AND-RESOURCE-RECOMMENDATION-SYSTEM">
+    <img src="https://img.shields.io/badge/GitHub-Project%20Repository-181717?style=flat&logo=github" alt="GitHub repository">
+  </a>
+  <a href="https://www.gnu.org/software/bash/">
+    <img src="https://img.shields.io/badge/Shell-Bash-4EAA25?style=flat&logo=gnubash&logoColor=white" alt="Bash">
+  </a>
+  <a href="https://www.python.org/">
+    <img src="https://img.shields.io/badge/Language-Python-3776AB?style=flat&logo=python&logoColor=white" alt="Python">
+  </a>
+</p>
 
 ---
 
@@ -1686,6 +1684,4 @@ AI-DRIVEN-HPC-JOB-PERFORMANCE-PREDICTION/
 
 \</p>
 
-\<p align="center">
-&#x20; \<img src="[https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,45:1D4ED8,100:06B6D4&height=110&section=footer](https://capsule-render.vercel.app/api?type=waving\&color=0:0F172A,45:1D4ED8,100:06B6D4\&height=110\&section=footer)" width="100%" alt="Project footer">
-\</p>
+![Footer](https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:1D4ED8,100:06B6D4&height=100&section=footer)
