@@ -1676,12 +1676,8 @@ AI-DRIVEN-HPC-JOB-PERFORMANCE-PREDICTION/
 
 ---
 
-\<p align="center">
-
 **LEARN • DEVELOP • ANALYSE • PREDICT • OPTIMIZE**
 
 *Exploring the integration of Artificial Intelligence, Machine Learning, and High-Performance Computing to support intelligent workload analysis, performance prediction, and resource optimization.*
-
-\</p>
 
 ![Footer](https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:1D4ED8,100:06B6D4&height=100&section=footer)
