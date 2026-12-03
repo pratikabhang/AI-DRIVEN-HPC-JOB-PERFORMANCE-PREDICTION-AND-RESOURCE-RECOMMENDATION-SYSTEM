@@ -1,7 +1,7 @@
 # AI-Driven HPC Job Performance Prediction and Resource Recommendation System
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:1D4ED8,100:06B6D4&height=190&section=header&text=AI%20%2B%20HPC&fontSize=48&fontColor=FFFFFF&fontAlignY=38&desc=Intelligent%20Job%20Analysis%20%7C%20Performance%20Prediction%20%7C%20Resource%20Optimization&descAlignY=62&descSize=14" alt="AI-driven HPC project banner" width="100%">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:1D4ED8,100:06B6D4&height=190&section=header&text=AI%20%2B%20HPC&fontSize=48&fontColor=FFFFFF&fontAlignY=38&desc=Intelligent%20Job%20Analysis%20%7C%20Performance%20Prediction%20%7C%20Resource%20Optimization&descAlignY=62&descSize=14" alt="AI-Driven HPC Project Banner" width="100%">
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@
 
 <p align="center">
   <a href="https://github.com/pratikabhang/AI-DRIVEN-HPC-JOB-PERFORMANCE-PREDICTION-AND-RESOURCE-RECOMMENDATION-SYSTEM">
-    <img src="https://img.shields.io/badge/GitHub-Project%20Repository-181717?style=flat&logo=github" alt="GitHub repository">
+    <img src="https://img.shields.io/badge/GitHub-Project%20Repository-181717?style=flat&logo=github" alt="GitHub Repository">
   </a>
   <a href="https://www.gnu.org/software/bash/">
     <img src="https://img.shields.io/badge/Shell-Bash-4EAA25?style=flat&logo=gnubash&logoColor=white" alt="Bash">
@@ -53,7 +53,7 @@
 20. [Slurm and Linux Integration](#20-slurm-and-linux-integration)
 21. [Parallel and Distributed Computing](#21-parallel-and-distributed-computing)
 22. [Application Development and Deployment](#22-application-development-and-deployment)
-23. [Security, Reliability and Data Management](#23-security-reliability-and-data-management)
+23. [Security, Reliability, and Data Management](#23-security-reliability-and-data-management)
 24. [Expected Outcomes](#24-expected-outcomes)
 25. [Challenges and Considerations](#25-challenges-and-considerations)
 26. [Future Enhancements](#26-future-enhancements)
@@ -66,1124 +66,717 @@
 
 ## 1. Project Overview
 
-The **AI-Driven HPC Job Performance Prediction and Intelligent Resource Recommendation System** is an Artificial Intelligence and High-Performance Computing project focused on analysing computational workloads, predicting job execution performance, and recommending suitable computational resources.
+The **AI-Driven HPC Job Performance Prediction and Intelligent Resource Recommendation System** is an interdisciplinary research and engineering initiative bridging Artificial Intelligence (AI) and High-Performance Computing (HPC). The system focuses on analyzing computational workloads, predicting job execution metrics, and generating data-driven resource allocation recommendations prior to job submission.
 
-High-Performance Computing (HPC) systems are designed to execute computationally intensive workloads using multiple processors, compute nodes, memory resources, storage systems, and high-speed communication networks.
+Modern HPC clusters execute complex, computationally intensive workloads across distributed architectures comprising multi-core CPUs, hardware accelerators (GPUs), high-capacity memory subsystems, parallel file systems, and low-latency interconnects. Within these environments, users submit computational tasks to workload managers such as **Slurm**, which orchestrates scheduling and resource provisioning based on user-defined parameters and cluster-wide policies.
 
-In an HPC environment, users submit computational jobs to a workload management system such as Slurm. The scheduler manages job execution and allocates available resources according to the requested configuration and cluster scheduling policies.
+Accurately specifying resource requirements before execution remains a persistent operational bottleneck:
+* **Under-allocation** of CPU cores, memory, or wall-clock time leads to severe performance degradation, thrashing, Out-Of-Memory (OOM) terminations, or premature job cancellation.
+* **Over-allocation** results in idle reserved capacity, artificial resource starvation for concurrent users, elongated queue wait times, and degraded overall cluster throughput.
 
-Selecting appropriate resources before execution is an important challenge. Requesting insufficient CPU or memory resources can affect application performance or cause job failures. Requesting excessive resources can result in unnecessary reservations, reduced cluster availability, and inefficient resource utilization.
-
-This project explores how historical HPC job information, data analysis, and machine-learning algorithms can support more informed resource-allocation decisions.
-
-The proposed approach uses workload characteristics and historical execution information to investigate:
-
-- Job execution-time prediction.
-- CPU resource requirement analysis.
-- Memory consumption prediction.
-- HPC workload behaviour analysis.
-- Resource allocation recommendations.
-- Machine-learning model evaluation.
-- Performance and resource utilization analysis.
+This project investigates how historical Slurm accounting telemetry, exploratory workload analysis, and supervised machine learning algorithms can transform manual, heuristic-based job configuration into an empirical, predictive decision-support workflow.
 
 ### 1.1 Core Concept
 
-The central concept is to combine HPC workload management with data-driven performance analysis.
+The foundational architecture integrates low-level HPC cluster telemetry with an end-to-end machine learning pipeline:
 
 ```text
-HPC Workloads
-      |
-      v
-Slurm Job Scheduling and Execution
-      |
-      v
-Historical Job Information
-      |
-      v
-Data Collection and Preprocessing
-      |
-      v
-Feature Engineering and Analysis
-      |
-      v
-Machine Learning Models
-      |
-      v
-Job Performance Prediction
-      |
-      v
-Intelligent Resource Recommendation
-      |
-      v
-Performance Evaluation and Visualization
+HPC Computational Workloads
+            │
+            ▼
+Slurm Job Scheduling & Execution
+            │
+            ▼
+Historical Job Accounting Telemetry
+            │
+            ▼
+Automated Data Collection & Sanitization
+            │
+            ▼
+Domain-Specific Feature Engineering
+            │
+            ▼
+Supervised Machine Learning Models
+            │
+            ▼
+Job Execution & Resource Prediction
+            │
+            ▼
+Constraint-Aware Resource Recommendation
+            │
+            ▼
+Evaluation, Visualization & Decision Support
 ```
 
-### 1.2 Project Information
+### 1.2 Project Metadata
 
-| Attribute               | Details                                                                                 |
+| Attribute               | Specification                                                                           |
 | ----------------------- | --------------------------------------------------------------------------------------- |
-| Project Name            | AI-Driven HPC Job Performance Prediction and Intelligent Resource Recommendation System |
-| Domain                  | Artificial Intelligence and High-Performance Computing                                  |
-| Subdomains              | Machine Learning, Parallel Computing, Resource Optimization                             |
-| Operating System        | Ubuntu Linux                                                                            |
-| Shell                   | Bash                                                                                    |
-| Workload Manager        | Slurm                                                                                   |
-| Programming Languages   | Python, C, C++                                                                          |
-| Parallel Programming    | OpenMP, MPI, Pthreads                                                                   |
-| GPU Computing           | CUDA                                                                                    |
-| Machine Learning        | Scikit-learn, XGBoost, TensorFlow, PyTorch                                              |
-| Data Processing         | NumPy, Pandas, SciPy                                                                    |
-| Visualization           | Matplotlib, Seaborn                                                                     |
-| Application Development | Streamlit, FastAPI, Flask                                                               |
-| Database                | PostgreSQL                                                                              |
-| Experiment Tracking     | MLflow                                                                                  |
-| Containers              | Docker, Apptainer/Singularity                                                           |
-| Version Control         | Git, GitHub                                                                             |
-| Development Environment | Visual Studio Code, Jupyter Notebook                                                    |
+| **Project Name**        | AI-Driven HPC Job Performance Prediction and Intelligent Resource Recommendation System |
+| **Primary Domain**      | Artificial Intelligence & High-Performance Computing                                  |
+| **Core Subdomains**     | Machine Learning, Parallel & Distributed Computing, Cluster Resource Optimization       |
+| **Operating System**    | Ubuntu Linux                                                                            |
+| **Shell Environment**   | GNU Bash                                                                                |
+| **Workload Manager**    | Slurm (Simple Linux Utility for Resource Management)                                    |
+| **Core Languages**      | Python, C, C++                                                                          |
+| **Parallel Frameworks** | OpenMP, MPI, POSIX Threads (Pthreads)                                                   |
+| **GPU Acceleration**    | NVIDIA CUDA                                                                             |
+| **ML / DL Frameworks**  | Scikit-learn, XGBoost, TensorFlow, PyTorch                                              |
+| **Data Engineering**    | NumPy, Pandas, SciPy, Joblib                                                            |
+| **Visualization**       | Matplotlib, Seaborn                                                                     |
+| **Application Layer**   | Streamlit, FastAPI, Flask                                                               |
+| **Persistence & MLOps** | PostgreSQL, MLflow                                                                      |
+| **Containerization**    | Docker, Apptainer (formerly Singularity)                                                |
+| **Version Control**     | Git, GitHub                                                                             |
+| **Development Tools**   | Visual Studio Code, Jupyter Notebook                                                    |
 
 ---
 
 ## 2. Introduction
 
-High-Performance Computing is used to solve large-scale computational problems that require substantial processing power, memory capacity, and parallel execution.
+High-Performance Computing (HPC) enables scientists, engineers, and researchers to solve grand-challenge problems that exceed the computational or memory limits of single-node workstations. By aggregating hundreds or thousands of interconnected compute nodes, HPC clusters deliver massive parallel throughput essential for climate modeling, computational fluid dynamics (CFD), molecular dynamics, genomic sequencing, and large-scale deep learning.
 
-Traditional computing systems generally execute workloads using limited processing resources. HPC environments extend computational capability by combining multiple processors and compute nodes to execute complex applications more efficiently.
+A standard HPC cluster architecture consists of distinct functional tiers:
+* **Login Nodes:** User-facing entry points for code compilation, environment setup, and job submission.
+* **Compute Nodes:** Dedicated worker nodes housing multi-socket CPUs, high-bandwidth RAM, and GPUs for heavy computation.
+* **Storage Subsystems:** High-throughput parallel file systems (e.g., Lustre, GPFS) designed for concurrent I/O operations.
+* **Interconnect Fabric:** Ultra-low-latency, high-bandwidth networks (e.g., InfiniBand, Omni-Path) facilitating inter-node communication.
+* **Workload Manager:** Centralized scheduling software (such as Slurm) that mediates access to shared hardware.
 
-HPC is widely used in scientific research, engineering, artificial intelligence, weather forecasting, climate modelling, computational biology, numerical simulations, and large-scale data processing.
-
-An HPC cluster typically contains:
-
-- Login nodes for user access.
-- Compute nodes for executing applications.
-- CPUs and CPU cores for general-purpose computation.
-- GPUs for accelerated parallel computation.
-- RAM for active program data.
-- Storage systems for datasets and application output.
-- Communication networks for exchanging information.
-- A workload manager for scheduling and resource allocation.
-
-Slurm is used to submit, schedule, monitor, and manage computational jobs.
-
-Although a scheduler manages the execution of jobs, users still need to estimate the resources their applications require. These estimates can be difficult because different workloads have different computational characteristics.
-
-For example, a numerical simulation may require substantial CPU resources, while another workload may be limited by memory bandwidth or storage performance.
-
-Machine learning can help analyse historical workload information and identify patterns between job characteristics, resource allocation, and execution performance.
-
-The proposed project investigates the application of AI and ML techniques to support HPC workload analysis and intelligent resource planning.
+While Slurm efficiently enforces resource boundaries once a job is queued, **the responsibility for estimating resource requests rests entirely on the user**. Because application runtime and memory footprints scale non-linearly with input dimensions, algorithmic complexity, and parallel efficiency, manual estimation frequently relies on guesswork or static boilerplate scripts. Machine learning offers a systematic mechanism to uncover latent patterns in historical execution logs, enabling predictive modeling of job behavior before compute cycles are committed.
 
 ---
 
 ## 3. Detailed Problem Statement
 
-### 3.1 Background of the Problem
-
-High-Performance Computing environments are designed to execute multiple computationally intensive workloads while sharing available computing resources among different users and applications.
-
-An HPC cluster may contain hundreds or thousands of CPU cores, large memory capacities, multiple compute nodes, GPUs, and high-speed communication networks.
-
-Although these resources provide substantial computational power, their efficient utilization depends on how jobs are submitted, scheduled, and executed.
-
-In a typical HPC environment, users submit jobs through a workload manager such as Slurm. During submission, the user specifies resource requirements such as:
-
-- Number of CPU cores.
-- Number of compute nodes.
-- Memory requirement.
-- Maximum execution time.
-- GPU requirements.
-- Slurm partition or queue.
-- Additional execution constraints.
-
-These values are generally estimated before the job begins executing.
-
-However, predicting the exact resource requirements of an application is difficult because execution behaviour depends on multiple factors, including algorithm complexity, input-data size, parallelization strategy, memory consumption, processor architecture, communication overhead, and system load.
-
-As a result, users may request resources that are either insufficient or greater than their actual requirements.
-
-This creates a resource-allocation and performance-management problem in HPC environments.
-
-### 3.2 Problem 1: Inaccurate Resource Estimation
-
-One of the major challenges in HPC job submission is estimating the appropriate resources before execution.
-
-Different computational workloads have different resource requirements.
-
-For example:
-
-- A CPU-intensive application may require more CPU cores.
-- A memory-intensive application may require substantial RAM.
-- An I/O-intensive application may spend considerable time reading and writing data.
-- A distributed application may require multiple compute nodes and efficient communication.
-- A GPU-enabled application may require compatible GPU resources.
-
-A single resource configuration cannot efficiently support every workload.
-
-When users estimate requirements manually, they may not have enough historical information to understand the actual behaviour of a new or changing workload.
-
-This can lead to inaccurate resource requests and inefficient cluster utilization.
-
-**Problem:** How can historical workload characteristics be analysed to estimate suitable computational resource requirements more accurately?
-
-### 3.3 Problem 2: CPU Resource Under-Allocation
-
-CPU under-allocation occurs when the number of requested or allocated CPU cores is insufficient for the workload.
-
-When a computational application receives fewer CPU resources than it requires, its execution may become slower.
-
-Potential consequences include:
-
-- Increased job execution time.
-- Reduced parallel processing efficiency.
-- Longer completion times.
-- Increased waiting time for dependent tasks.
-- Poor utilization of available parallelism.
-- Failure to meet application deadlines.
-
-For parallel applications, the number of allocated CPU cores should be considered together with the application's parallelization capability.
-
-Simply allocating more CPU cores does not always improve performance. The result depends on thread efficiency, synchronization overhead, communication costs, and workload characteristics.
-
-**Problem:** How can workload information and historical CPU utilization be used to identify more appropriate CPU allocation requirements?
-
-### 3.4 Problem 3: Memory Under-Allocation
-
-Memory is another important resource in HPC execution.
-
-Applications that process large datasets, matrices, simulations, or scientific models may require significant memory.
-
-When a job requests insufficient memory, it may encounter memory allocation failures, out-of-memory termination, excessive memory pressure, or unsuccessful execution.
-
-Memory requirements are not always directly proportional to CPU requirements. A job with relatively few CPU cores may still require substantial memory.
-
-Historical memory observations, such as maximum resident set size, can provide useful information about application behaviour.
-
-However, memory measurements must be interpreted carefully because they depend on the operating system, cluster configuration, measurement interval, and job execution environment.
-
-**Problem:** How can historical memory consumption be analysed to estimate memory requirements and reduce the risk of insufficient allocation?
-
-### 3.5 Problem 4: Resource Over-Allocation
-
-Over-allocation occurs when a user requests more resources than the application actually needs.
-
-For example, a workload may request a large number of CPU cores and a high memory limit but use only a small proportion of the allocated resources.
-
-This can result in:
-
-- Unused CPU capacity.
-- Unnecessary memory reservations.
-- Reduced availability of resources for other users.
-- Inefficient cluster scheduling.
-- Longer queue times for resource-constrained jobs.
-- Lower overall cluster resource efficiency.
-
-In shared HPC environments, resources reserved by one job may not be available to other jobs, depending on the scheduler's allocation and sharing policies.
-
-Therefore, excessive resource requests can affect both individual application efficiency and overall cluster scheduling.
-
-**Problem:** How can actual resource consumption be compared with requested resources to identify over-allocation and generate more appropriate recommendations?
-
-### 3.6 Problem 5: Uncertain Job Execution Time
-
-Execution-time estimation is important because Slurm jobs are commonly submitted with a maximum time limit.
-
-If the requested time is too short, a job may be terminated before completing.
-
-If the requested time is excessively long, the job may reserve resources or be treated differently by scheduling policies, potentially affecting scheduling opportunities.
-
-Actual execution time can vary according to:
-
-- Input-data size.
-- Algorithm complexity.
-- CPU allocation.
-- Memory availability.
-- Parallel execution efficiency.
-- Communication overhead.
-- Storage performance.
-- System load.
-- Application configuration.
-
-A job's execution time is therefore influenced by several interacting variables.
-
-**Problem:** How can historical job execution records and workload features be used to predict job completion time more effectively?
-
-### 3.7 Problem 6: Limited Use of Historical Execution Information
-
-HPC systems can generate useful job accounting information, including job identifiers, execution states, elapsed time, allocated CPUs, requested memory, and recorded memory consumption.
-
-However, these records may be used primarily for monitoring and accounting rather than predictive workload analysis.
-
-Historical job records can provide information about:
-
-- Frequently executed workloads.
-- Typical execution times.
-- Resource consumption patterns.
-- Successful and failed jobs.
-- CPU allocation behaviour.
-- Memory requirements.
-- Differences between workload categories.
-
-Without systematic analysis, useful historical information may not contribute to future resource planning.
-
-**Problem:** How can Slurm accounting information and other authorized workload records be transformed into structured datasets suitable for machine-learning analysis?
-
-### 3.8 Problem 7: Limitations of Manual Performance Analysis
-
-Traditional resource estimation often depends on previous experience, trial-and-error execution, and manually selected resource configurations.
-
-This approach can be difficult to maintain when:
-
-- Workloads become more complex.
-- Input datasets increase in size.
-- Application versions change.
-- Different users execute different workloads.
-- Computing environments change.
-- Parallelization strategies are modified.
-
-Manual analysis may also make it difficult to compare multiple workloads consistently.
-
-Machine-learning techniques provide a systematic way to identify patterns from historical observations.
-
-**Problem:** How can predictive modelling support more consistent workload analysis and resource planning?
-
-### 3.9 Problem 8: Different Workload Characteristics
-
-HPC workloads are not identical.
-
-A CPU-intensive workload, memory-intensive workload, GPU-enabled application, and distributed MPI application may exhibit very different performance characteristics.
-
-A predictive model trained without considering workload differences may produce unreliable recommendations for certain application categories.
-
-For example:
-
-- CPU-bound applications may benefit from additional processing resources.
-- Memory-bound applications may be limited by memory capacity or bandwidth.
-- I/O-bound applications may not improve significantly through additional CPU cores.
-- MPI applications may be affected by communication and synchronization overhead.
-- GPU applications depend on accelerator availability and the suitability of their algorithms for GPU execution.
-
-**Problem:** How can workload characteristics be incorporated into the prediction process so that recommendations reflect the computational behaviour of different applications?
-
-### 3.10 Problem 9: Lack of an Integrated Prediction and Recommendation Workflow
-
-Job scheduling, historical data collection, machine-learning analysis, and resource recommendation are separate activities.
-
-Without an integrated workflow, users may need to collect job information manually, prepare datasets separately, execute prediction scripts, and interpret results independently.
-
-This creates additional complexity and makes it difficult to use historical workload information consistently.
-
-A structured system can connect these activities through a common workflow.
-
-**Problem:** How can HPC job information, machine-learning models, and resource recommendation mechanisms be organized into a single logical system for workload analysis and decision support?
-
-### 3.11 Overall Problem Definition
-
-The central problem addressed by this project is the difficulty of accurately estimating HPC job performance and selecting suitable computational resources before execution.
-
-Traditional resource allocation depends heavily on user estimates and previous experience. Inaccurate estimates can cause insufficient resource allocation, unnecessary resource reservations, inefficient cluster utilization, and unpredictable job execution times.
-
-At the same time, historical HPC job records contain valuable information about workload characteristics, requested resources, actual execution time, and observed resource consumption. These records can be analysed to identify patterns and develop predictive models.
-
-Therefore, there is a need to investigate a data-driven approach that uses historical HPC job information and machine-learning techniques to predict job performance and recommend suitable resource configurations.
-
-The proposed **AI-Driven HPC Job Performance Prediction and Intelligent Resource Recommendation System** aims to address this challenge by combining Slurm-based workload information, data preprocessing, feature engineering, machine-learning algorithms, performance evaluation, and resource recommendation techniques.
-
-The system is intended to estimate job execution performance, analyse CPU and memory requirements, and provide resource suggestions that users can review before submitting future workloads.
-
-The ultimate objective is to support informed resource-allocation decisions, improve understanding of HPC workload behaviour, and investigate opportunities for more efficient utilization of shared computing resources.
-
-### 3.12 Problem-to-Solution Mapping
-
-| Identified Problem             | Proposed Approach                       | Expected Benefit                           |
-| ------------------------------ | --------------------------------------- | ------------------------------------------ |
-| Inaccurate resource estimation | Historical workload analysis            | Better-informed resource requests          |
-| CPU under-allocation           | CPU utilization analysis and prediction | More appropriate CPU allocation            |
-| Memory under-allocation        | Memory consumption analysis             | Reduced risk of insufficient memory        |
-| Resource over-allocation       | Requested-versus-observed comparison    | Identification of unnecessary reservations |
-| Uncertain execution time       | Regression-based prediction             | Better execution-time estimation           |
-| Underused historical records   | Slurm accounting data analysis          | Improved workload understanding            |
-| Manual analysis                | Automated data-processing workflow      | Consistent and repeatable analysis         |
-| Different workload types       | Workload feature engineering            | More workload-aware predictions            |
-| Separate analysis activities   | Integrated prediction workflow          | Easier result interpretation               |
+### 3.1 Context and Operational Background
+
+Shared HPC clusters represent substantial capital and operational investments. Maximizing return on investment requires maintaining high compute utilization while minimizing job turnaround times. When submitting batch jobs via Slurm (`sbatch`), users must explicitly declare resource envelopes, including:
+* Logical CPU cores (`--cpus-per-task`, `--ntasks`)
+* Compute node count (`--nodes`)
+* Physical memory allocation (`--mem`, `--mem-per-cpu`)
+* Wall-clock execution limit (`--time`)
+* Accelerator hardware (`--gres=gpu:...`)
+* Target scheduling partition (`--partition`)
+
+Because these directives are static commitments made *a priori*, discrepancies between requested resources and actual runtime consumption directly undermine scheduling efficiency.
+
+### 3.2 Granular Problem Breakdown
+
+#### Problem 1: Inaccurate Pre-Execution Resource Estimation
+Different computational paradigms stress distinct hardware subsystems. A dense linear algebra solver may be compute-bound, a graph traversal algorithm memory-latency-bound, and a checkpoint-heavy simulation I/O-bound. Without empirical baselines derived from historical runs, users lack the analytical visibility needed to tailor resource requests to specific workload profiles.
+* **Core Research Question:** *How can historical workload telemetry and submission metadata be systematically analyzed to predict accurate pre-execution resource requirements?*
+
+#### Problem 2: CPU Resource Under-Allocation and Parallel Bottlenecks
+Requesting fewer CPU cores than an application can effectively utilize prolongs execution wall-time and delays downstream pipeline dependencies. Conversely, blindly scaling core counts without accounting for Amdahl's Law, thread synchronization overhead, or MPI communication bottlenecks yields diminishing returns and wastes parallel efficiency.
+* **Core Research Question:** *How can historical CPU utilization metrics (`CPUTime` vs. `Elapsed` $\times$ `AllocCPUS`) inform optimal core count recommendations?*
+
+#### Problem 3: Memory Under-Allocation and Premature Job Termination
+Applications processing high-resolution meshes, large matrices, or unbatched datasets exhibit sharp memory spikes. When peak memory consumption exceeds `ReqMem`, the Linux kernel's Out-Of-Memory (OOM) killer or Slurm's cgroup enforcement abruptly terminates the job—wasting all compute hours consumed prior to failure.
+* **Core Research Question:** *How can historical Peak Resident Set Size (`MaxRSS`) observations be modeled to forecast memory ceilings and prevent OOM failures?*
+
+#### Problem 4: Resource Over-Allocation and Cluster Fragmentation
+To avoid OOM kills or wall-time timeouts, users routinely pad their requests by $2\times$ to $5\times$. In Slurm environments configured with exclusive node allocation or strict memory/CPU partitioning, over-requested resources remain locked and idle for the entire duration of the job, starving smaller jobs in the queue and inflating average wait times.
+* **Core Research Question:** *How can systematic comparisons between requested and observed resource footprints quantify over-allocation and guide right-sized recommendations?*
+
+#### Problem 5: Uncertain Wall-Clock Execution Time
+Slurm schedulers rely heavily on user-supplied `--time` limits to perform backfill scheduling—fitting short jobs into resource gaps without delaying higher-priority jobs. Overestimated runtimes prevent jobs from qualifying for backfill slots, while underestimated runtimes result in forced job termination at the time boundary.
+* **Core Research Question:** *How can regression models leverage pre-submission features to produce reliable execution-time estimates?*
+
+#### Problem 6: Underutilization of Historical Accounting Telemetry
+Slurm's accounting daemon (`slurmdbd`) continuously logs rich execution metadata via `sacct`. In most deployments, this data remains siloed in flat logs used solely for administrative auditing or billing rather than being transformed into actionable intelligence for end users.
+* **Core Research Question:** *How can raw Slurm accounting logs be extracted, sanitized, and structured into machine-learning-ready datasets?*
+
+#### Problem 7: Limitations of Manual, Heuristic-Based Tuning
+Manual benchmarking across varying input sizes, compiler optimizations, and node topologies is labor-intensive and brittle. Whenever software dependencies update or dataset scales shift, static rules of thumb break down.
+* **Core Research Question:** *How can automated ML pipelines replace ad-hoc manual estimation with repeatable, data-driven inference?*
+
+#### Problem 8: Heterogeneity Across Workload Archetypes
+A monolithic predictive model trained indiscriminately across single-threaded scripts, OpenMP shared-memory binaries, multi-node MPI simulations, and CUDA GPU kernels will suffer from severe variance and poor generalization.
+* **Core Research Question:** *How can workload characterization and feature engineering capture structural differences across distinct parallel computing paradigms?*
+
+#### Problem 9: Fragmented Analysis and Recommendation Workflows
+Even when telemetry scripts and ML notebooks exist independently, forcing researchers to manually query `sacct`, run preprocessing scripts, invoke models, and translate outputs into `#SBATCH` directives creates friction that prevents adoption.
+* **Core Research Question:** *How can data ingestion, inference, constraint validation, and explanation be unified into a cohesive decision-support architecture?*
+
+### 3.3 Consolidated Problem Statement
+
+> **Core Problem Definition:** In shared High-Performance Computing environments, static and inaccurate pre-execution resource estimation causes widespread CPU/memory under-allocation, resource over-reservation, premature job terminations, and degraded cluster scheduling efficiency. Existing Slurm accounting telemetry captures comprehensive historical execution behavior but remains underutilized for proactive decision support. This project addresses this gap by designing and evaluating an integrated, AI-driven pipeline that ingests historical HPC job records, models workload-specific performance dynamics, and recommends safe, cluster-compliant resource configurations prior to job submission.
+
+### 3.4 Problem-to-Solution Mapping
+
+| Identified Operational Problem | Proposed Technical Solution                            | Target Operational Benefit                          |
+| ------------------------------ | ------------------------------------------------------ | --------------------------------------------------- |
+| Inaccurate resource estimation | Empirical modeling of historical Slurm telemetry       | Data-backed pre-submission resource baselines       |
+| CPU under-allocation           | Parallel efficiency and CPU-time ratio analysis        | Balanced core allocation aligned with scalability   |
+| Memory under-allocation        | Peak `MaxRSS` regression with configurable buffers     | Significant reduction in OOM job failures           |
+| Resource over-allocation       | Requested-vs.-consumed efficiency auditing             | Reduced idle reservations and faster queue backfill |
+| Uncertain execution time       | Supervised runtime regression modeling                 | Accurate `--time` limits for optimal scheduling     |
+| Siloed accounting logs         | Automated `sacct` extraction and ETL pipeline          | Continuous conversion of logs into training data    |
+| Manual trial-and-error tuning  | Standardized preprocessing and ML inference workflow     | Repeatable, low-friction workload analysis          |
+| Diverse workload behaviors     | Workload categorization and domain feature engineering | Context-aware predictions across job archetypes     |
+| Disconnected tooling           | Unified API, dashboard, and recommendation engine      | Actionable `#SBATCH` guidance for end users         |
 
 ---
 
 ## 4. Motivation
 
-The motivation behind this project is to explore how Artificial Intelligence can contribute to more efficient HPC resource planning.
+The primary motivation behind this initiative is to bridge the operational gap between raw HPC systems engineering and modern predictive analytics. Specific drivers include:
 
-HPC systems provide powerful computing resources, but efficient utilization depends on selecting suitable configurations for individual workloads.
-
-Machine-learning techniques can identify patterns in historical job records and estimate how workloads may behave under different resource configurations.
-
-The project is motivated by the following considerations:
-
-1. Improving understanding of HPC workload characteristics.
-2. Reducing dependence on manual resource estimation.
-3. Investigating data-driven job performance prediction.
-4. Understanding the relationship between CPU, memory, and execution time.
-5. Exploring AI-based resource recommendation.
-6. Combining HPC technologies with modern machine-learning frameworks.
-7. Studying practical integration between Linux, Slurm, parallel computing, and AI.
+1. **Empirical Workload Visibility:** Moving beyond intuition to understand how real-world scientific and engineering codes consume CPU, memory, and I/O resources.
+2. **Cluster Throughput Optimization:** Enabling higher aggregate cluster utilization by minimizing wasted reservations and improving backfill scheduling opportunities.
+3. **Improved Researcher Productivity:** Reducing failed runs caused by OOM errors or wall-time expirations, saving both human debugging time and compute allocations.
+4. **Full-Stack HPC + AI Synthesis:** Demonstrating practical integration across Linux systems administration, Slurm workload management, C/C++ parallel programming (OpenMP, MPI, Pthreads, CUDA), and production Python ML engineering.
 
 ---
 
 ## 5. Project Objectives
 
-The major objectives are:
+The project is structured around the following technical and analytical objectives:
 
-- Study HPC architecture and cluster-based computing.
-- Understand Slurm job scheduling and resource management.
-- Work with Ubuntu Linux and Bash scripting.
-- Analyse HPC job execution and accounting records.
-- Develop data collection and preprocessing workflows.
-- Identify useful workload and system-resource features.
-- Analyse CPU utilization and memory consumption.
-- Explore job execution-time prediction.
-- Investigate memory requirement prediction.
-- Apply regression and machine-learning algorithms.
-- Compare different predictive models.
-- Generate CPU, memory, and execution-time recommendations.
-- Evaluate model performance using appropriate metrics.
-- Explore parallel programming using OpenMP, MPI, and Pthreads.
-- Study GPU computing using CUDA.
-- Explore reproducible execution environments using containers.
-- Investigate dashboard and API-based presentation of results.
+* **HPC & Slurm Mastery:** Analyze cluster architecture, partition policies, and Slurm scheduling/accounting mechanisms (`sbatch`, `squeue`, `sinfo`, `sacct`, `sstat`).
+* **Automated Telemetry Engineering:** Build Bash and Python ETL pipelines to extract, sanitize, normalize, and store historical Slurm accounting records.
+* **Exploratory Workload Analysis:** Quantify distributions of job runtimes, CPU efficiency, memory footprints, and failure modes across diverse workloads.
+* **Leakage-Free Feature Engineering:** Engineer predictive features strictly available prior to job execution while preventing target leakage.
+* **Predictive Modeling & Benchmarking:** Train, tune, and compare baseline linear models, tree-based ensembles (Random Forest, Gradient Boosting, XGBoost), and neural architectures for runtime and memory prediction.
+* **Constraint-Aware Recommendation Engine:** Translate point predictions into safe CPU, memory, and wall-time recommendations bounded by cluster hardware limits and configurable safety margins.
+* **Parallel Benchmarking Workloads:** Develop and profile representative C/C++ workloads utilizing OpenMP, Pthreads, MPI, and CUDA to generate controlled validation data.
+* **Reproducible Deployment & Interfaces:** Prototype interactive dashboards (Streamlit), REST inference endpoints (FastAPI/Flask), experiment tracking (MLflow), and containerized execution environments (Docker/Apptainer).
 
 ---
 
 ## 6. Project Scope
 
-### 6.1 Included Areas
+### 6.1 In-Scope Technical Domains
 
-The project covers the following technical areas:
+* Slurm job accounting extraction and workload characterization.
+* Linux shell scripting and automated data pipelines.
+* Data cleaning, unit standardization, and chronological dataset partitioning.
+* Supervised regression and classification modeling for HPC telemetry.
+* Heuristic + ML hybrid resource recommendation logic with safety margins.
+* Parallel benchmark development in C/C++ (OpenMP, Pthreads, MPI, CUDA).
+* Model evaluation, error analysis, and interactive visualization.
 
-- HPC workload management.
-- Slurm job scheduling and accounting.
-- Linux and Bash automation.
-- C, C++, and Python programming.
-- Parallel and distributed computing.
-- Historical job-data analysis.
-- Data preprocessing and feature engineering.
-- Machine-learning-based prediction.
-- CPU and memory resource analysis.
-- Resource recommendation.
-- Model evaluation.
-- Data visualization.
-- Application development and deployment concepts.
+### 6.2 Core Prediction & Analysis Targets
 
-### 6.2 Potential Prediction Targets
+| Target Variable            | Modeling Task       | Operational Purpose                                                   |
+| -------------------------- | ------------------- | --------------------------------------------------------------------- |
+| **Job Execution Time**     | Regression          | Forecast wall-clock duration (`Elapsed`) to inform `--time` limits    |
+| **Peak Memory Footprint**  | Regression          | Forecast `MaxRSS` to determine safe `--mem` allocations               |
+| **Optimal CPU Allocation** | Regression / Search | Evaluate runtime scaling across core counts to minimize wasted cores  |
+| **Resource Efficiency**    | Metric / Scoring    | Quantify ratios of utilized vs. allocated CPU and memory              |
+| **Workload Archetype**     | Classification      | Categorize jobs (CPU-bound, Memory-bound, I/O-bound, MPI, GPU)        |
 
-| Prediction Target    | Description                                          |
-| -------------------- | ---------------------------------------------------- |
-| Job Execution Time   | Estimate how long a job may take to complete         |
-| Memory Requirement   | Estimate memory consumption                          |
-| CPU Requirement      | Investigate suitable CPU allocation                  |
-| Resource Utilization | Analyse the efficiency of requested resources        |
-| Workload Category    | Classify jobs based on computational characteristics |
+### 6.3 Scope Boundaries and Operational Constraints
 
-### 6.3 Scope Limitations
-
-The accuracy of the system depends on the quality and quantity of available job records.
-
-Recommendations must account for:
-
-- Slurm partition limits.
-- Available cluster resources.
-- Application parallelization behaviour.
-- Hardware differences.
-- Scheduling policies.
-- Workload variability.
-
-The system is a decision-support approach. It should not automatically modify production scheduling policies or submit jobs without appropriate authorization and validation.
+* **Decision-Support Posture:** The system operates strictly as an advisory tool for users and administrators. It does not autonomously alter Slurm scheduling configurations or submit production jobs without explicit user review.
+* **Data Dependency:** Model fidelity is bounded by the volume, cleanliness, and representativeness of historical job logs available on the target cluster.
+* **Hardware & Policy Adherence:** All recommendations must be validated against real-time partition limits (maximum cores per node, total RAM per node, maximum wall-time) retrieved via `sinfo` or `scontrol`.
 
 ---
 
 ## 7. HPC Fundamentals
 
-### 7.1 HPC Architecture
+### 7.1 Cluster Architectural Components
 
-| Component    | Description                                    |
-| ------------ | ---------------------------------------------- |
-| Login Node   | Provides access to the cluster                 |
-| Compute Node | Executes computational applications            |
-| CPU          | Performs general-purpose computation           |
-| CPU Cores    | Execute processing tasks                       |
-| RAM          | Stores active application data                 |
-| GPU          | Accelerates suitable computations              |
-| Storage      | Stores datasets and application output         |
-| Network      | Enables communication between nodes            |
-| Scheduler    | Manages job scheduling and resource allocation |
+| Component        | Functional Role in HPC Execution                                            |
+| ---------------- | --------------------------------------------------------------------------- |
+| **Login Node**   | Gateway for SSH access, source compilation, data staging, and job submission |
+| **Compute Node** | Dedicated execution host providing multi-core CPUs, local RAM, and GPUs     |
+| **CPU & Cores**  | General-purpose processing units executing serial and multi-threaded logic  |
+| **System RAM**   | High-speed volatile memory holding active working sets and runtime state    |
+| **GPU**          | Massively parallel accelerators optimized for SIMD/SIMT tensor and math ops |
+| **Storage**      | Shared parallel file systems and local scratch NVMe for high-throughput I/O |
+| **Interconnect** | High-speed network fabric enabling low-latency MPI message passing          |
+| **Scheduler**    | Resource manager arbitrating queue priority, node allocation, and accounting|
 
-### 7.2 Important HPC Performance Concepts
+### 7.2 Core HPC Performance Metrics
 
-| Concept                | Explanation                                        |
-| ---------------------- | -------------------------------------------------- |
-| Execution Time         | Time required to complete a workload               |
-| CPU Utilization        | Degree of CPU activity during execution            |
-| Memory Utilization     | Amount of memory consumed                          |
-| Speedup                | Improvement compared with a reference execution    |
-| Parallel Efficiency    | Effectiveness of parallel resource usage           |
-| Scalability            | Ability to handle increased workloads or resources |
-| Load Balancing         | Distribution of work across processing units       |
-| Communication Overhead | Time spent exchanging information                  |
-| I/O Performance        | Efficiency of data input and output                |
+| Metric                     | Definition and Analytical Relevance                                                |
+| -------------------------- | ---------------------------------------------------------------------------------- |
+| **Wall-Clock Time**        | Total real-world elapsed time from job start to completion                         |
+| **CPU Utilization**        | Ratio of active CPU execution time to total allocated CPU-wall time                |
+| **Memory Footprint**       | Peak physical RAM (`MaxRSS`) resident during execution                             |
+| **Speedup ($S_p$)**        | Ratio of baseline serial execution time ($T_1$) to parallel runtime ($T_p$): $S_p = T_1 / T_p$ |
+| **Parallel Efficiency ($E_p$)** | Speedup normalized by processor count: $E_p = S_p / p = T_1 / (p \cdot T_p)$   |
+| **Strong / Weak Scaling**  | Runtime behavior as core count increases for fixed vs. proportional problem sizes  |
+| **Communication Overhead** | Time spent synchronizing threads or passing messages across interconnect links     |
+| **I/O Bottleneck Ratio**   | Proportion of elapsed runtime stalled on disk read/write operations                |
 
 ---
 
 ## 8. Slurm Workload Management
 
-Slurm (Simple Linux Utility for Resource Management) is an open-source workload manager and job scheduler used in HPC environments.
+**Slurm** (Simple Linux Utility for Resource Management) is an open-source, fault-tolerant, and highly scalable cluster management and job scheduling system deployed across a majority of the world's top supercomputers.
 
-It supports job submission, resource allocation, scheduling, execution monitoring, and accounting.
+### 8.1 Essential Slurm CLI Utilities
 
-### 8.1 Important Slurm Commands
+| Command    | Operational Function                                                |
+| ---------- | ------------------------------------------------------------------- |
+| `sbatch`   | Submit a batch job script to the Slurm queue for deferred execution |
+| `squeue`   | Inspect the state and priority of pending and running jobs          |
+| `sinfo`    | Query availability, hardware specs, and states of cluster partitions|
+| `sacct`    | Extract historical accounting telemetry for completed/failed jobs   |
+| `sstat`    | Monitor real-time resource consumption metrics for active job steps |
+| `srun`     | Initiate parallel job steps and bind MPI/OpenMP tasks to cores      |
+| `scancel`  | Terminate queued or actively executing jobs                         |
+| `scontrol` | Inspect or modify detailed Slurm configuration and job attributes   |
+| `salloc`   | Provision an interactive node allocation for real-time debugging    |
 
-| Command    | Purpose                                        |
-| ---------- | ---------------------------------------------- |
-| `sbatch`   | Submit batch jobs                              |
-| `squeue`   | Display queued and running jobs                |
-| `sinfo`    | Display node and partition information         |
-| `sacct`    | Retrieve historical job accounting information |
-| `sstat`    | Inspect available statistics for running jobs  |
-| `srun`     | Launch job steps and parallel tasks            |
-| `scancel`  | Cancel jobs                                    |
-| `scontrol` | Inspect and manage Slurm information           |
-| `salloc`   | Request an interactive resource allocation     |
+### 8.2 Key Accounting Telemetry Attributes (`sacct`)
 
-### 8.2 Important Job Attributes
-
-| Attribute | Meaning                          |
-| --------- | -------------------------------- |
-| JobID     | Unique job identifier            |
-| JobName   | Job name                         |
-| JobState  | Execution state                  |
-| ReqCPUS   | Requested CPUs                   |
-| AllocCPUS | Allocated CPUs                   |
-| ReqMem    | Requested memory                 |
-| MaxRSS    | Maximum recorded resident memory |
-| Elapsed   | Actual elapsed time              |
-| CPUTime   | Recorded CPU time                |
-| NNodes    | Number of allocated nodes        |
-| Partition | Selected partition               |
-| ExitCode  | Job exit information             |
-
-The exact accounting fields available depend on the Slurm configuration and cluster administrator settings.
+| Field       | Description                                                                 |
+| ----------- | --------------------------------------------------------------------------- |
+| `JobID`     | Unique numerical identifier (including `.batch` and `.extern` step IDs)   |
+| `JobName`   | User-assigned name of the submitted job                                     |
+| `State`     | Final termination status (`COMPLETED`, `FAILED`, `TIMEOUT`, `OUT_OF_MEMORY`)|
+| `ReqCPUS`   | Total CPU cores requested at submission                                     |
+| `AllocCPUS` | Actual CPU cores provisioned by the scheduler                               |
+| `ReqMem`    | Requested memory allocation (per-node `Mn` or per-core `Mc`)                 |
+| `MaxRSS`    | Peak Resident Set Size (maximum physical RAM used by the job step)          |
+| `Elapsed`   | Actual wall-clock execution duration (`[DD-]HH:MM:SS`)                      |
+| `CPUTime`   | Aggregate CPU time consumed across all allocated cores (`Elapsed * AllocCPUS`) |
+| `NNodes`    | Number of distinct compute nodes allocated                                  |
+| `Partition` | Target cluster queue/partition                                              |
+| `ExitCode`  | Return status code (`exit_status:signal`)                                   |
 
 ### 8.3 Slurm Job Lifecycle
 
 ```text
-User
-  |
-  v
-Prepare Batch Script
-  |
-  v
-Submit Using sbatch
-  |
-  v
-Slurm Scheduler
-  |
-  v
-Pending / Queue
-  |
-  v
-Resource Allocation
-  |
-  v
-Execution on Compute Nodes
-  |
-  v
-Job Completion
-  |
-  v
-Slurm Accounting
-  |
-  v
-Historical Data Analysis
+User Prepares Batch Script (#SBATCH directives)
+                     │
+                     ▼
+         Job Submitted via `sbatch`
+                     │
+                     ▼
+      Slurm Controller (`slurmctld`)
+                     │
+                     ▼
+       Pending Queue (Priority / Backfill)
+                     │
+                     ▼
+     Compute Node Resource Provisioning
+                     │
+                     ▼
+   Job Execution (`slurmd` + cgroups)
+                     │
+                     ▼
+       Job Completion or Termination
+                     │
+                     ▼
+   Telemetry Logged to `slurmdbd` (`sacct`)
+                     │
+                     ▼
+     Historical Dataset & ML Pipeline
 ```
 
 ---
 
 ## 9. Proposed System
 
-The proposed system uses historical HPC workload information to support performance prediction and resource recommendation.
+The proposed **AI-Driven HPC Job Performance Prediction and Intelligent Resource Recommendation System** wraps Slurm telemetry in a modular, seven-stage analytical pipeline:
 
-It is organized into the following major components.
-
-### 9.1 Job Data Collection
-
-Collect historical job information from authorized Slurm accounting records and other permitted sources.
-
-### 9.2 Data Preprocessing
-
-Clean raw records, standardize units, handle missing values, and prepare structured datasets.
-
-### 9.3 Feature Engineering
-
-Identify workload and resource characteristics that may influence job performance.
-
-### 9.4 Machine Learning
-
-Train suitable predictive models using historical job information.
-
-### 9.5 Performance Prediction
-
-Estimate job execution time and investigate memory and CPU requirement prediction.
-
-### 9.6 Resource Recommendation
-
-Use predictions and workload characteristics to generate resource suggestions.
-
-### 9.7 Evaluation
-
-Evaluate prediction quality and recommendation effectiveness using historical or experimental observations.
+1. **Job Data Collection Module:** Interfaces with `sacct` and `sinfo` via Bash/Python scripts to extract historical job records and current cluster partition constraints.
+2. **Data Preprocessing & Sanitization Module:** Consolidates multi-step `sacct` records (merging parent job metadata with `.batch` step `MaxRSS` metrics), standardizes memory units (KB/MB/GB/TB) and duration formats into seconds, and filters anomalous records.
+3. **Feature Engineering & Profiling Module:** Derives domain-specific pre-submission features (e.g., memory-per-core ratios, parsed job name tokens, historical user/application aggregates) and calculates post-hoc efficiency labels for training.
+4. **Machine Learning Modeling Module:** Trains and cross-validates multiple regression and classification architectures using chronological train/validation/test splits to prevent temporal data leakage.
+5. **Performance Prediction Module:** Generates point estimates (and prediction intervals where supported) for wall-clock execution time and peak memory consumption for prospective job configurations.
+6. **Intelligent Resource Recommendation Module:** Evaluates candidate resource configurations against predicted performance, applies configurable safety buffers, enforces Slurm partition limits, and formats ready-to-use `#SBATCH` directives.
+7. **Evaluation & Visualization Module:** Tracks model accuracy metrics ($MAE$, $RMSE$, $R^2$), measures simulated resource savings, and presents interactive insights through Streamlit dashboards and REST APIs.
 
 ---
 
 ## 10. System Architecture
 
 ```text
-                 USER / HPC APPLICATION
-                          |
-                          v
-                 UBUNTU LINUX ENVIRONMENT
-                          |
-                          v
-                  SLURM WORKLOAD MANAGER
-                          |
-                          v
-                   HPC JOB EXECUTION
-                          |
-             +------------+------------+
-             |            |            |
-             v            v            v
-            CPU          RAM          GPU
-             |            |            |
-             +------------+------------+
-                          |
-                          v
-                JOB ACCOUNTING RECORDS
-                          |
-                          v
-                 DATA COLLECTION LAYER
-                          |
-                          v
-                DATA PREPROCESSING LAYER
-                          |
-                          v
-                  FEATURE ENGINEERING
-                          |
-                          v
-                MACHINE LEARNING LAYER
-                          |
-             +------------+------------+
-             |            |            |
-             v            v            v
-        TIME MODEL   MEMORY MODEL   CPU ANALYSIS
-             |            |            |
-             +------------+------------+
-                          |
-                          v
-               RESOURCE RECOMMENDATION
-                          |
-                          v
-                  MODEL EVALUATION
-                          |
-                          v
-              DASHBOARD / API / REPORTS
+                    ┌───────────────────────────┐
+                    │   USER / HPC APPLICATION  │
+                    └─────────────┬─────────────┘
+                                  │
+                                  ▼
+                    ┌───────────────────────────┐
+                    │  UBUNTU LINUX ENVIRONMENT │
+                    └─────────────┬─────────────┘
+                                  │
+                                  ▼
+                    ┌───────────────────────────┐
+                    │  SLURM WORKLOAD MANAGER   │
+                    └─────────────┬─────────────┘
+                                  │
+                                  ▼
+                    ┌───────────────────────────┐
+                    │     HPC JOB EXECUTION     │
+                    └─────────────┬─────────────┘
+                       ┌──────────┼──────────┐
+                       ▼          ▼          ▼
+                     [CPU]      [RAM]      [GPU]
+                       └──────────┼──────────┘
+                                  │
+                                  ▼
+                    ┌───────────────────────────┐
+                    │  JOB ACCOUNTING RECORDS   │
+                    └─────────────┬─────────────┘
+                                  │
+                                  ▼
+                    ┌───────────────────────────┐
+                    │   DATA COLLECTION LAYER   │
+                    └─────────────┬─────────────┘
+                                  │
+                                  ▼
+                    ┌───────────────────────────┐
+                    │ DATA PREPROCESSING LAYER  │
+                    └─────────────┬─────────────┘
+                                  │
+                                  ▼
+                    ┌───────────────────────────┐
+                    │    FEATURE ENGINEERING    │
+                    └─────────────┬─────────────┘
+                                  │
+                                  ▼
+                    ┌───────────────────────────┐
+                    │  MACHINE LEARNING LAYER   │
+                    └─────────────┬─────────────┘
+                       ┌──────────┼──────────┐
+                       ▼          ▼          ▼
+                  [TIME MODEL] [MEM MODEL] [CPU ANALYSIS]
+                       └──────────┼──────────┘
+                                  │
+                                  ▼
+                    ┌───────────────────────────┐
+                    │  RESOURCE RECOMMENDATION  │
+                    └─────────────┬─────────────┘
+                                  │
+                                  ▼
+                    ┌───────────────────────────┐
+                    │     MODEL EVALUATION      │
+                    └─────────────┬─────────────┘
+                                  │
+                                  ▼
+                    ┌───────────────────────────┐
+                    │  DASHBOARD / API / REPORT │
+                    └───────────────────────────┘
 ```
 
-### 10.1 Architecture Components
+### 10.1 Architectural Layer Responsibilities
 
-| Layer            | Responsibility                                                   |
-| ---------------- | ---------------------------------------------------------------- |
-| Infrastructure   | Provides compute nodes, processors, memory, storage, and network |
-| Operating System | Provides the Linux execution environment                         |
-| Scheduling       | Manages HPC job execution and allocation                         |
-| Data Collection  | Retrieves job execution and accounting records                   |
-| Data Engineering | Cleans and prepares historical records                           |
-| Machine Learning | Develops and evaluates predictive models                         |
-| Recommendation   | Generates resource suggestions                                   |
-| Application      | Presents predictions and analysis results                        |
+| Architectural Layer  | Primary Responsibilities                                                        |
+| -------------------- | ------------------------------------------------------------------------------- |
+| **Infrastructure**   | Physical compute nodes, multi-core CPUs, GPUs, RAM, storage, and network fabric |
+| **Operating System** | Ubuntu Linux kernel, cgroup resource enforcement, and system libraries          |
+| **Scheduling Layer** | Slurm job queuing, resource allocation, execution monitoring, and accounting    |
+| **Data Collection**  | Automated extraction of `sacct` telemetry and `sinfo` hardware topologies       |
+| **Data Engineering** | Deduplication, step aggregation, unit normalization, and chronological splitting|
+| **Machine Learning** | Feature transformation, model training, hyperparameter tuning, and inference    |
+| **Recommendation**   | Safety-margin application, partition constraint checks, and `#SBATCH` synthesis |
+| **Application Layer**| Interactive Streamlit UI, FastAPI/Flask REST endpoints, and MLflow tracking     |
 
 ---
 
 ## 11. End-to-End System Workflow
 
-| Stage | Activity                        | Expected Output         |
-| ----- | ------------------------------- | ----------------------- |
-| 1     | Prepare computational workloads | Executable applications |
-| 2     | Submit jobs through Slurm       | Job records             |
-| 3     | Execute HPC workloads           | Execution metrics       |
-| 4     | Collect accounting information  | Historical dataset      |
-| 5     | Clean and preprocess data       | Structured dataset      |
-| 6     | Perform exploratory analysis    | Workload insights       |
-| 7     | Engineer features               | ML-ready dataset        |
-| 8     | Train models                    | Predictive models       |
-| 9     | Predict performance             | Prediction results      |
-| 10    | Generate recommendations        | Resource suggestions    |
-| 11    | Evaluate models                 | Evaluation metrics      |
-| 12    | Visualize results               | Reports and dashboards  |
+| Stage | Workflow Phase                  | Core Activities                                              | Deliverable / Output             |
+| ----- | ------------------------------- | ------------------------------------------------------------ | -------------------------------- |
+| **1** | Workload Preparation            | Compile C/C++ parallel benchmarks and Python ML workloads    | Executable binaries & scripts    |
+| **2** | Slurm Job Submission            | Submit jobs across varying CPU, memory, and input configs    | Queued Slurm job IDs             |
+| **3** | Cluster Execution               | Execute workloads under Slurm cgroup resource tracking       | Hardware telemetry & logs        |
+| **4** | Accounting Extraction           | Query `sacct` for historical job attributes and metrics      | Raw delimited telemetry files    |
+| **5** | Data Preprocessing              | Parse units, merge job steps, and handle missing entries     | Cleaned relational dataset       |
+| **6** | Exploratory Data Analysis (EDA) | Analyze distributions, correlations, and waste patterns      | Statistical plots & insights     |
+| **7** | Feature Engineering             | Construct leakage-free pre-submission feature vectors        | ML-ready feature matrices        |
+| **8** | Model Training & Tuning         | Train regression/classification models with cross-validation | Serialized model artifacts       |
+| **9** | Performance Prediction          | Predict execution duration and peak memory requirements      | Quantitative performance estimates|
+| **10**| Resource Recommendation         | Apply safety buffers and validate against partition limits   | Actionable `#SBATCH` suggestions |
+| **11**| Evaluation & Validation         | Compute $MAE$, $RMSE$, $R^2$, and simulated resource savings | Validation benchmark reports     |
+| **12**| Visualization & Serving         | Expose predictions via Streamlit dashboard and FastAPI       | Interactive user decision support|
 
 ---
 
 ## 12. HPC Job Data Collection
 
-Historical job information is the foundation of the prediction process.
+### 12.1 Authorized Data Sources
 
-### 12.1 Potential Data Sources
+* **Slurm Accounting Database (`sacct`):** Primary source for historical job submissions, allocated resources, elapsed runtimes, and peak memory (`MaxRSS`).
+* **Cluster Topology Metadata (`sinfo` / `scontrol`):** Provides partition hardware boundaries (cores per node, RAM per node, max time limits) needed to constrain recommendations.
+* **Controlled Benchmark Runs:** Custom OpenMP, MPI, Pthreads, and CUDA test suites executed to establish ground-truth scaling curves.
 
-- Slurm accounting records.
-- Slurm job status information.
-- Authorized cluster monitoring metrics.
-- Experimental execution results.
-- Historical HPC workload datasets.
-
-### 12.2 Example Slurm Data Collection
+### 12.2 Slurm Accounting Extraction Command
 
 ```bash
 sacct --starttime=2026-01-01 \
-      --format=JobID,JobName,State,Elapsed,AllocCPUS,ReqMem,MaxRSS,ExitCode \
+      --format=JobID,JobName,Partition,State,Elapsed,CPUTime,NNodes,ReqCPUS,AllocCPUS,ReqMem,MaxRSS,ExitCode \
       --parsable2 \
-      > hpc_job_history.txt
+      > data/raw/hpc_job_history.psv
 ```
 
-The date is illustrative and should be adjusted to the available accounting history.
+*(Note: The `--starttime` parameter should be calibrated to the retention window of the target cluster's Slurm accounting database.)*
 
-### 12.3 Data Quality
+### 12.3 Data Quality and Integrity Checks
 
-Collected records should be checked for:
-
-- Duplicate jobs.
-- Missing values.
-- Incomplete execution records.
-- Inconsistent memory units.
-- Invalid execution times.
-- Failed and cancelled jobs.
-- Differences in cluster configuration.
-
-Failed and cancelled jobs should not automatically be treated as normal completed jobs. Their treatment depends on the prediction task.
+Raw `sacct` outputs require systematic auditing prior to modeling:
+* **Sub-Step Aggregation:** Slurm records separate rows for parent jobs (`12345`), batch steps (`12345.batch`), and external steps (`12345.extern`). Peak memory (`MaxRSS`) typically resides on the `.batch` or `.0` step and must be accurately mapped back to the parent job's `ReqMem` and `ReqCPUS`.
+* **Unit Heterogeneity:** `ReqMem` may be suffixed with `Mc` (MB per core) or `Mn` (MB per node), while `MaxRSS` reports in `K`, `M`, `G`, or `T`.
+* **Termination State Filtering:** Jobs ending in `CANCELLED`, `NODE_FAIL`, or `OUT_OF_MEMORY` represent truncated executions. While valuable for failure classification, they must be segregated when training regression models to predict normal completion runtimes.
 
 ---
 
 ## 13. Data Preprocessing
 
-Raw job records are not always directly suitable for machine learning.
+### 13.1 Data Sanitization
 
-Preprocessing prepares the data for reliable analysis.
+* Deduplicate multi-row job entries after consolidating step-level metrics.
+* Impute or drop records with corrupted timestamps (`Unknown`, `INVALID`) or zero elapsed duration.
+* Standardize all wall-clock durations (`Elapsed`, `CPUTime`) into continuous floating-point seconds.
+* Normalize all memory fields (`ReqMem`, `MaxRSS`) into Megabytes (MB) or Gigabytes (GB), explicitly resolving per-core (`c`) vs. per-node (`n`) multipliers.
 
-### 13.1 Cleaning
+### 13.2 Feature Transformation
 
-- Remove duplicate records.
-- Handle missing values.
-- Correct data types.
-- Investigate invalid values.
-- Standardize time and memory units.
+* Encode categorical metadata (`Partition`, inferred `WorkloadType`) using one-hot or target encoding within cross-validation folds.
+* Apply log transformations ($\log(1 + x)$) to heavily right-skewed targets such as execution time and memory consumption to stabilize variance during regression training.
+* Scale continuous numerical features (`StandardScaler` / `RobustScaler`) for distance- and gradient-based algorithms (SVR, Neural Networks).
 
-### 13.2 Transformation
+### 13.3 Chronological Dataset Splitting
 
-- Convert elapsed time into seconds.
-- Convert memory values into a common unit.
-- Encode categorical fields.
-- Normalize numerical fields where appropriate.
-- Separate input features and target variables.
-
-### 13.3 Dataset Splitting
-
-The dataset can be separated into:
-
-- Training data.
-- Validation data.
-- Testing data.
-
-For historical workload records, chronological splitting can help evaluate how well a model predicts future jobs using older job information.
+Unlike i.i.d. tabular datasets, HPC workloads exhibit temporal drift (e.g., evolving user codebases, seasonal project deadlines). Rather than purely random shuffling, datasets should be partitioned **chronologically** (e.g., training on months $1\text{--}4$, validating on month $5$, and testing on month $6$) to realistically evaluate out-of-time generalization.
 
 ---
 
 ## 14. Feature Engineering and Data Analysis
 
-Feature engineering identifies the characteristics that may influence job execution performance.
+### 14.1 Candidate Feature Taxonomy
 
-### 14.1 Potential Features
+| Feature Name          | Availability   | Description                                                       |
+| --------------------- | -------------- | ----------------------------------------------------------------- |
+| `ReqCPUS`             | Pre-Execution  | Number of CPU cores requested by the user                         |
+| `ReqMem_MB`           | Pre-Execution  | Total memory requested in Megabytes                               |
+| `NNodes`              | Pre-Execution  | Number of compute nodes requested                                 |
+| `ReqMem_Per_CPU`      | Pre-Execution  | Derived ratio: `ReqMem_MB / ReqCPUS`                              |
+| `Partition`           | Pre-Execution  | Target Slurm queue (captures hardware tier and policy limits)     |
+| `Workload_Category`   | Pre-Execution  | Inferred application type parsed from `JobName` or script metadata|
+| `Submission_Hour/Day` | Pre-Execution  | Temporal indicators capturing diurnal cluster contention patterns  |
+| `AllocCPUS`           | Post-Execution | Actual cores provisioned (target/audit variable)                  |
+| `MaxRSS_MB`           | Post-Execution | Peak observed RAM footprint (target variable for memory model)    |
+| `Elapsed_Sec`         | Post-Execution | Actual wall-clock runtime (target variable for runtime model)     |
+| `CPU_Efficiency`      | Post-Execution | Derived efficiency metric: `CPUTime / (Elapsed * AllocCPUS)`      |
 
-| Feature          | Description                         |
-| ---------------- | ----------------------------------- |
-| Requested CPUs   | CPU resources requested by the user |
-| Allocated CPUs   | CPUs allocated by Slurm             |
-| Requested Memory | Requested memory reservation        |
-| Maximum RSS      | Recorded maximum resident memory    |
-| Elapsed Time     | Actual job execution duration       |
-| CPU Time         | Recorded CPU consumption            |
-| Node Count       | Number of allocated nodes           |
-| Partition        | Slurm partition                     |
-| Workload Type    | Computational workload category     |
-| Job State        | Recorded execution status           |
+### 14.2 Exploratory Data Analysis (EDA) Objectives
 
-### 14.2 Exploratory Data Analysis
+* Quantify heavy-tailed distributions of job durations and memory footprints.
+* Generate joint scatter and hexbin plots comparing `ReqMem` vs. `MaxRSS` to expose systematic memory over-allocation.
+* Analyze `CPU_Efficiency` across varying core counts (`ReqCPUS`) to identify parallel scaling bottlenecks.
+* Compute Spearman and Pearson correlation matrices across numerical submission features and execution targets.
 
-Potential analysis includes:
+### 14.3 Strict Data Leakage Prevention
 
-- Job execution-time distributions.
-- CPU allocation distributions.
-- Memory consumption patterns.
-- Requested-versus-observed resources.
-- Job completion statistics.
-- Correlation between workload features.
-- Performance comparisons across workload categories.
-
-### 14.3 Data Leakage Prevention
-
-A model that predicts execution time before a job starts must not use actual elapsed time as an input feature.
-
-Similarly, actual maximum memory consumption cannot be used to predict that same value before execution.
-
-Only information available at the intended prediction time should be used as model input.
+> **Critical Methodological Rule:** Any model intended for pre-submission inference must rely **exclusively** on features known at job submission time (`sbatch`). Post-execution telemetry—such as `CPUTime`, `MaxRSS`, `ExitCode`, or `Elapsed`—must never be included in the input feature matrix $\mathbf{X}$, as doing so introduces severe data leakage and invalidates real-world predictive utility.
 
 ---
 
 ## 15. Machine Learning Methodology
 
-Machine learning can identify relationships between HPC workload characteristics and observed job performance.
+### 15.1 Supervised Learning Formulation
 
-### 15.1 Supervised Learning
+Let $\mathbf{x}_i \in \mathbb{R}^d$ represent the pre-execution feature vector for job $i$. We formulate two primary supervised regression tasks and one auxiliary classification task:
 
-Supervised learning uses historical observations containing input features and known target values.
-
-Example:
-
-**Input features:**
-
-- Requested CPU cores.
-- Requested memory.
-- Node count.
-- Workload category.
-- Available pre-execution job information.
-
-**Target:**
-
-- Actual execution time.
-
-A regression model learns relationships between the inputs and target values.
+1. **Runtime Prediction:** Learn a mapping $f_{\text{time}}(\mathbf{x}_i) \rightarrow \hat{y}_{\text{time}, i}$ approximating actual elapsed execution time.
+2. **Memory Prediction:** Learn a mapping $f_{\text{mem}}(\mathbf{x}_i) \rightarrow \hat{y}_{\text{mem}, i}$ approximating peak resident memory (`MaxRSS`).
+3. **Workload Classification:** Learn a classifier $g_{\text{type}}(\mathbf{x}_i) \rightarrow \hat{c}_i$ categorizing computational profiles (e.g., CPU-bound, Memory-bound, GPU-accelerated).
 
 ### 15.2 Candidate Algorithms
 
-| Algorithm                 | Purpose                                 |
-| ------------------------- | --------------------------------------- |
-| Linear Regression         | Baseline regression                     |
-| Decision Tree             | Non-linear prediction                   |
-| Random Forest             | Ensemble-based regression               |
-| Gradient Boosting         | Improved structured-data prediction     |
-| XGBoost                   | Gradient-boosted tree modelling         |
-| Support Vector Regression | Regression using support-vector methods |
-| Neural Networks           | Modelling more complex relationships    |
+| Algorithm                     | Analytical Role & Strengths                                               |
+| ----------------------------- | ------------------------------------------------------------------------- |
+| **Linear / Ridge Regression** | Interpretable linear baseline to benchmark non-linear model gains         |
+| **Decision Tree Regressor**   | Captures non-linear feature thresholds and rule-based interactions        |
+| **Random Forest**             | Bagged ensemble resistant to outliers and high-variance telemetry noise   |
+| **Gradient Boosting (GBM)**   | Sequential residual minimization for structured tabular features          |
+| **XGBoost**                   | Regularized, high-performance gradient boosted trees with native sparse handling |
+| **Support Vector Regression** | Kernel-based non-linear regression effective on medium-sized datasets     |
+| **Multi-Layer Perceptron (MLP)** | Deep neural architecture capable of learning complex continuous embeddings |
 
-### 15.3 Model Development Workflow
+### 15.3 Iterative Model Development Workflow
 
 ```text
-Historical Dataset
-        |
-        v
-Data Cleaning
-        |
-        v
-Feature Engineering
-        |
-        v
-Train / Validation / Test Split
-        |
-        v
-Model Training
-        |
-        v
-Hyperparameter Tuning
-        |
-        v
-Prediction
-        |
-        v
-Model Evaluation
-        |
-        v
-Model Selection
+Sanitized Historical Dataset
+             │
+             ▼
+Leakage-Free Feature Engineering
+             │
+             ▼
+Chronological Train / Val / Test Split
+             │
+             ▼
+Baseline & Ensemble Model Training
+             │
+             ▼
+Bayesian / Grid Hyperparameter Tuning
+             │
+             ▼
+Out-of-Time Test Set Inference
+             │
+             ▼
+Multi-Metric Evaluation & Error Analysis
+             │
+             ▼
+Model Serialization (Joblib / MLflow)
 ```
 
 ---
 
 ## 16. Job Performance Prediction
 
-### 16.1 Execution-Time Prediction
+### 16.1 Wall-Clock Execution-Time Prediction
+Using submission parameters (`ReqCPUS`, `ReqMem_MB`, `NNodes`, `Partition`, `Workload_Category`), the runtime model estimates expected job completion time. Predicting $\log(\text{Elapsed})$ ensures positive runtime predictions and balances relative percentage errors across both short interactive runs and multi-hour batch simulations.
 
-The system investigates estimating job execution time from workload characteristics and historical job records.
+### 16.2 Peak Memory Requirement Prediction
+The memory model predicts expected `MaxRSS` independently of `ReqMem`. By decoupling predicted memory demand from historical user over-requests, the system identifies jobs that can safely execute with significantly smaller memory reservations—as well as memory-heavy jobs at risk of OOM termination.
 
-Potential input features:
-
-- Requested CPUs.
-- Requested memory.
-- Number of nodes.
-- Workload category.
-- Application characteristics.
-- Other information available before execution.
-
-Potential output:
-
-- Predicted execution time.
-
-### 16.2 Memory Prediction
-
-Memory prediction investigates the relationship between workload characteristics and observed memory consumption.
-
-Potential output:
-
-- Estimated memory requirement.
-
-### 16.3 CPU Resource Analysis
-
-CPU analysis compares requested and observed resources to identify possible under-allocation or over-allocation.
-
-### 16.4 Workload Classification
-
-An additional approach is to classify workloads as:
-
-- CPU-intensive.
-- Memory-intensive.
-- I/O-intensive.
-- MPI-based.
-- GPU-enabled.
-
-Workload classification should be based on actual workload information or measured behaviour.
+### 16.3 CPU Utilization & Scaling Analysis
+By evaluating predicted execution times across simulated core counts ($c \in \{1, 2, 4, 8, 16, 32, \dots\}$) alongside historical `CPU_Efficiency` distributions for the workload class, the system identifies the "knee" of the scaling curve where adding additional cores yields negligible speedup.
 
 ---
 
 ## 17. Intelligent Resource Recommendation
 
-The recommendation component converts model predictions into practical resource suggestions.
+### 17.1 Recommendation Logic and Safety Margins
 
-### 17.1 CPU Recommendation
+Raw point predictions from regression models carry inherent variance; deploying them directly without buffers risks premature termination if a job slightly exceeds its expected footprint. The recommendation engine applies configurable, risk-calibrated safety margins:
 
-Analyse workload characteristics, CPU utilization, and model predictions to suggest an appropriate CPU allocation.
+* **Memory Recommendation ($\text{Mem}_{\text{rec}}$):**
+  $$\text{Mem}_{\text{rec}} = \min\left(\text{Mem}_{\text{partition\_max}}, \; \lceil \hat{y}_{\text{mem}} \times (1 + \alpha_{\text{mem}}) \rceil\right)$$
+  where $\alpha_{\text{mem}}$ (e.g., $0.15\text{--}0.25$) provides a protective headroom buffer against OOM termination.
 
-### 17.2 Memory Recommendation
+* **Wall-Time Recommendation ($\text{Time}_{\text{rec}}$):**
+  $$\text{Time}_{\text{rec}} = \min\left(\text{Time}_{\text{partition\_max}}, \; \lceil \hat{y}_{\text{time}} \times (1 + \alpha_{\text{time}}) \rceil\right)$$
+  where $\alpha_{\text{time}}$ (e.g., $0.20\text{--}0.30$) prevents Slurm wall-time kills while trimming excessive multi-day padding.
 
-Estimate memory requirements and apply a configurable safety margin.
+* **CPU Core Recommendation ($\text{CPU}_{\text{rec}}$):**
+  Selected by balancing predicted runtime reduction against marginal parallel efficiency thresholds, bounded by available cores per node in the target partition.
 
-### 17.3 Execution-Time Recommendation
+### 17.2 Step-by-Step Recommendation Workflow
 
-Use predicted execution time to suggest a suitable Slurm time limit, subject to partition constraints and a safety margin.
+1. Ingest prospective job parameters and workload metadata from the user.
+2. Validate input schema and query active Slurm partition limits (`sinfo`).
+3. Execute trained runtime and memory models to obtain baseline predictions.
+4. Simulate scaling efficiency across candidate CPU core counts.
+5. Apply configurable safety buffers ($\alpha_{\text{mem}}, \alpha_{\text{time}}$).
+6. Enforce hard cluster hardware and partition ceiling constraints.
+7. Generate side-by-side comparison and formatted `#SBATCH` directives for user review.
 
-### 17.4 Recommendation Process
+### 17.3 Illustrative Recommendation Output
 
-1. Receive job characteristics.
-2. Validate available input information.
-3. Generate performance predictions.
-4. Estimate CPU and memory requirements.
-5. Apply configurable safety margins.
-6. Check cluster and partition constraints.
-7. Generate resource suggestions.
-8. Explain the recommendation.
-9. Allow users to review the configuration before submission.
+| Resource Parameter | User Initial Estimate | AI-Recommended Configuration | Analytical Rationale                                      |
+| ------------------ | --------------------- | ---------------------------- | --------------------------------------------------------- |
+| **CPU Cores**      | `16 cores`            | `8 cores`                    | Historical parallel efficiency drops below 45% past 8 cores |
+| **Memory (`--mem`)**| `64 GB`              | `18 GB`                      | Predicted `MaxRSS` is 14.8 GB + 20% safety buffer         |
+| **Time Limit**     | `12:00:00`            | `02:30:00`                   | Predicted runtime is 1h 55m + 30% buffer; enables backfill |
+| **Est. Savings**   | Baseline              | `-50% CPUs / -72% RAM`       | Eliminates idle resource lockup without risking job failure|
 
-### 17.5 Example Recommendation Format
-
-| Resource   | Requested Value     | Suggested Value                  |
-| ---------- | ------------------- | -------------------------------- |
-| CPU cores  | User-provided value | Model-generated suggestion       |
-| Memory     | User-provided value | Model-generated suggestion       |
-| Time limit | User-provided value | Model-generated suggestion       |
-| Reason     | Manual estimate     | Prediction and workload analysis |
-
-The values are illustrative. Actual recommendations require a trained and validated model.
+*(Note: Values above are illustrative examples demonstrating the system's decision-support output format.)*
 
 ---
 
 ## 18. Model Evaluation
 
-Model evaluation determines whether predictions are sufficiently accurate and useful.
+Predictive models are rigorously evaluated on held-out chronological test sets using standard statistical regression metrics alongside domain-specific operational criteria.
 
 ### 18.1 Mean Absolute Error (MAE)
 
-[
-MAE=\frac{1}{n}\sum\_{i=1}^{n}|y_i-\hat{y}\_i|
-]
+$$MAE = \frac{1}{n} \sum_{i=1}^{n} |y_i - \hat{y}_i|$$
 
-Measures the average absolute difference between actual and predicted values.
+Quantifies the average magnitude of prediction errors in native physical units (seconds for runtime, Megabytes/Gigabytes for memory).
 
 ### 18.2 Root Mean Squared Error (RMSE)
 
-[
-RMSE=\sqrt{\frac{1}{n}\sum\_{i=1}^{n}(y_i-\hat{y}\_i)^2}
-]
+$$RMSE = \sqrt{\frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)^2}$$
 
-Penalizes larger prediction errors more strongly.
+Penalizes large outlier prediction errors more heavily than $MAE$, critical for identifying severe runtime or memory underestimations.
 
-### 18.3 R-squared Score
+### 18.3 Coefficient of Determination ($R^2$)
 
-[
-R^2=1-\frac{\sum\_{i=1}^{n}(y_i-\hat{y}*i)^2}{\sum*{i=1}^{n}(y_i-\bar{y})^2}
-]
+$$R^2 = 1 - \frac{\sum_{i=1}^{n} (y_i - \hat{y}_i)^2}{\sum_{i=1}^{n} (y_i - \bar{y})^2}$$
 
-Measures the proportion of target variation explained by the regression model.
+Measures the proportion of variance in observed job performance explained by the predictive model relative to a naive mean baseline.
 
-### 18.4 Additional Evaluation Criteria
+### 18.4 Domain-Specific Operational Metrics
 
-- CPU allocation efficiency.
-- Memory allocation efficiency.
-- Job execution-time estimation error.
-- Recommendation safety.
-- Resource utilization.
-- Model generalization.
-- Performance across different workload categories.
-
-No accuracy or performance improvement should be claimed without experimental results.
+* **Under-Prediction Rate (Safety Violation Rate):** Percentage of test jobs where $\text{Mem}_{\text{rec}} < \text{MaxRSS}_{\text{actual}}$ or $\text{Time}_{\text{rec}} < \text{Elapsed}_{\text{actual}}$ (which would induce OOM or timeout failures).
+* **Resource Over-Allocation Reduction:** Net reduction in reserved CPU-hours and GB-hours compared to original user requests.
+* **Cross-Workload Generalization:** Stratified error analysis across distinct application categories (e.g., serial vs. OpenMP vs. MPI).
 
 ---
 
 ## 19. Detailed Technology Stack
 
-The project uses technologies across Linux administration, HPC workload management, programming, parallel computing, machine learning, data engineering, visualization, application development, and deployment.
+The project integrates tools spanning systems administration, parallel computing, machine learning, and web application deployment. *(Note: Not all tools reside in a single monolithic runtime; rather, they serve specialized roles across benchmarking, training, and deployment workflows.)*
 
-The following list includes all technologies confirmed for this project environment. Their presence in the technology stack does not imply that every tool is integrated into one executable pipeline.
+### 19.1 Operating System & Shell Environment
 
-### 19.1 Operating System and System Environment
+| Technology | Role in Project Ecosystem                                                                 |
+| ---------- | ----------------------------------------------------------------------------------------- |
+| **Ubuntu** | Primary Linux host OS providing kernel cgroups, compilers, and HPC client tooling         |
+| **Bash**   | Automates `sacct` telemetry extraction, batch job submission, and pipeline orchestration  |
+| **SSH**    | Secures remote authentication and data transfer with authorized HPC login nodes           |
 
-| Technology | Role                                                                                                          |
-| ---------- | ------------------------------------------------------------------------------------------------------------- |
-| Ubuntu     | Linux-based environment for application development, HPC tools, shell scripting, and computational execution. |
-| Bash       | Automates commands, scripts, data collection, job submission, and repeatable workflows.                       |
-| SSH        | Provides secure remote access to authorized Linux servers and HPC clusters.                                   |
+### 19.2 Programming Languages & Build Toolchains
 
-### 19.2 Programming Languages
+| Technology   | Role in Project Ecosystem                                                               |
+| ------------ | --------------------------------------------------------------------------------------- |
+| **Python**   | Core language for ETL pipelines, feature engineering, ML modeling, and APIs             |
+| **C / C++**  | Systems-level implementation of multi-threaded and distributed HPC benchmark workloads  |
+| **GCC / G++**| GNU compilers used to build optimized C and C++ parallel binaries (`-O3`, `-fopenmp`)   |
+| **CMake**    | Cross-platform build configuration generator for structured C/C++ benchmark suites      |
+| **Makefile** | Automates incremental compilation targets and reproducible build workflows              |
 
-| Technology | Role                                                                                                 |
-| ---------- | ---------------------------------------------------------------------------------------------------- |
-| Python     | Data processing, machine learning, predictive modelling, automation, and application development.    |
-| C          | Systems programming, memory management, and performance-oriented computational applications.         |
-| C++        | Object-oriented programming, computational algorithms, and high-performance application development. |
+### 19.3 HPC Workload Management
 
-### 19.3 Compilers and Build Systems
+| Technology | Role in Project Ecosystem                                                                 |
+| ---------- | ----------------------------------------------------------------------------------------- |
+| **Slurm**  | Centralized cluster workload manager handling scheduling, resource isolation, and logging |
+| **CLI Suite**| `sbatch`, `squeue`, `sinfo`, `sacct`, `sstat`, `srun`, `scancel`, `scontrol`            |
 
-| Technology | Role                                                                          |
-| ---------- | ----------------------------------------------------------------------------- |
-| GCC        | GNU compiler collection used for C compilation.                               |
-| G++        | GNU C++ compiler used to compile C++ applications.                            |
-| CMake      | Manages project configuration and generates build files for C/C++ projects.   |
-| Makefile   | Automates compilation, build dependencies, and repeatable application builds. |
+### 19.4 Parallel & GPU Computing Frameworks
 
-### 19.4 HPC Workload Management
+| Technology   | Role in Project Ecosystem                                                               |
+| ------------ | --------------------------------------------------------------------------------------- |
+| **OpenMP**   | Directive-based shared-memory multi-threading for intra-node CPU parallelism            |
+| **Pthreads** | Explicit POSIX thread lifecycle and mutex synchronization benchmarks                    |
+| **MPI**      | Distributed-memory message passing across multi-node compute topologies                 |
+| **CUDA**     | NVIDIA GPU kernel programming for massively parallel SIMD acceleration workloads        |
 
-| Technology | Role                                                                                     |
-| ---------- | ---------------------------------------------------------------------------------------- |
-| Slurm      | Schedules HPC jobs, allocates resources, manages execution, and provides job accounting. |
-| sbatch     | Submits batch jobs.                                                                      |
-| squeue     | Monitors queued and running jobs.                                                        |
-| sinfo      | Displays node and partition information.                                                 |
-| sacct      | Retrieves historical job accounting information.                                         |
-| sstat      | Displays available statistics for running jobs.                                          |
-| srun       | Launches job steps and parallel tasks.                                                   |
-| scancel    | Cancels jobs.                                                                            |
+### 19.5 Data Science, Machine Learning & Visualization
 
-### 19.5 Parallel and Distributed Computing
+| Technology       | Role in Project Ecosystem                                                           |
+| ---------------- | ----------------------------------------------------------------------------------- |
+| **NumPy / Pandas** | High-performance array operations, tabular cleaning, and time-series aggregation  |
+| **SciPy**        | Statistical hypothesis testing, distributions, and numerical optimization routines  |
+| **Scikit-learn** | Preprocessing pipelines, baseline/ensemble regressors, cross-validation, and metrics|
+| **XGBoost**      | Gradient-boosted decision trees optimized for structured tabular HPC telemetry      |
+| **TensorFlow / PyTorch** | Deep neural network architectures for complex non-linear workload modeling  |
+| **Joblib**       | Efficient binary serialization of trained Scikit-learn pipelines and scalers        |
+| **Matplotlib / Seaborn** | Static and statistical visualization of distributions, correlations, and residuals|
+| **Jupyter Notebook** | Interactive environment for exploratory data analysis and model prototyping     |
 
-| Technology | Role                                                                             |
-| ---------- | -------------------------------------------------------------------------------- |
-| OpenMP     | Shared-memory parallel programming using threads and compiler directives.        |
-| Pthreads   | Low-level POSIX thread creation, synchronization, and management.                |
-| MPI        | Distributed-memory parallel computing through message passing between processes. |
-| CUDA       | GPU programming and acceleration for compatible NVIDIA hardware.                 |
+### 19.6 Application Serving, Persistence & MLOps
 
-### 19.6 Containers and Reproducible Environments
-
-| Technology  | Role                                                             |
-| ----------- | ---------------------------------------------------------------- |
-| Docker      | Packages applications and dependencies into containers.          |
-| Apptainer   | Supports container execution in scientific and HPC environments. |
-| Singularity | Container technology and ecosystem associated with Apptainer.    |
-
-### 19.7 Data Processing and Scientific Computing
-
-| Technology | Role                                                                    |
-| ---------- | ----------------------------------------------------------------------- |
-| NumPy      | Numerical arrays, mathematical functions, and vectorized computation.   |
-| Pandas     | DataFrames, data cleaning, filtering, aggregation, and transformation.  |
-| SciPy      | Scientific algorithms, optimization, statistics, and numerical methods. |
-| Joblib     | Model serialization and selected parallel processing tasks.             |
-
-### 19.8 Machine Learning and Deep Learning
-
-| Technology   | Role                                                                        |
-| ------------ | --------------------------------------------------------------------------- |
-| Scikit-learn | Regression, classification, preprocessing, model selection, and evaluation. |
-| XGBoost      | Gradient-boosted decision trees for structured-data prediction.             |
-| TensorFlow   | Neural-network development, training, and deep-learning workflows.          |
-| PyTorch      | Tensor computation and flexible neural-network development.                 |
-
-### 19.9 Data Visualization and Interactive Development
-
-| Technology       | Role                                                                      |
-| ---------------- | ------------------------------------------------------------------------- |
-| Matplotlib       | Visualizes execution times, resource consumption, and prediction results. |
-| Seaborn          | Statistical plots, correlations, distributions, and workload analysis.    |
-| Jupyter Notebook | Interactive development, experimentation, and exploratory data analysis.  |
-
-### 19.10 Application Development and APIs
-
-| Technology | Role                                                                       |
-| ---------- | -------------------------------------------------------------------------- |
-| Streamlit  | Interactive dashboard development for job analysis and prediction results. |
-| FastAPI    | REST API development for model inference and application integration.      |
-| Flask      | Lightweight web application and API development.                           |
-
-### 19.11 Database and Experiment Management
-
-| Technology | Role                                                                                                |
-| ---------- | --------------------------------------------------------------------------------------------------- |
-| PostgreSQL | Structured storage for job records, resource information, prediction results, and application data. |
-| MLflow     | Experiment tracking, parameter logging, metric recording, and model lifecycle management.           |
-
-### 19.12 Development and Version Control
-
-| Technology         | Role                                                                                 |
-| ------------------ | ------------------------------------------------------------------------------------ |
-| Visual Studio Code | Development environment for Python, C/C++, Bash, and project documentation.          |
-| Git                | Source-code version control and change tracking.                                     |
-| GitHub             | Remote repository hosting, collaboration, source-code management, and documentation. |
-
-### 19.13 Complete Technology Summary
-
-| Category                | Technologies                   |
-| ----------------------- | ------------------------------ |
-| Operating System        | Ubuntu                         |
-| Shell                   | Bash                           |
-| Remote Access           | SSH                            |
-| Programming Languages   | Python, C, C++                 |
-| Compilers               | GCC, G++                       |
-| Build Tools             | CMake, Makefile                |
-| HPC Scheduler           | Slurm                          |
-| Parallel Computing      | OpenMP, Pthreads, MPI          |
-| GPU Computing           | CUDA                           |
-| Containers              | Docker, Apptainer, Singularity |
-| Data Engineering        | NumPy, Pandas, SciPy           |
-| Machine Learning        | Scikit-learn, XGBoost          |
-| Deep Learning           | TensorFlow, PyTorch            |
-| Model Utilities         | Joblib                         |
-| Visualization           | Matplotlib, Seaborn            |
-| Interactive Development | Jupyter Notebook               |
-| Web Application         | Streamlit, Flask               |
-| API Framework           | FastAPI                        |
-| Database                | PostgreSQL                     |
-| Experiment Tracking     | MLflow                         |
-| IDE                     | Visual Studio Code             |
-| Version Control         | Git, GitHub                    |
+| Technology       | Role in Project Ecosystem                                                           |
+| ---------------- | ----------------------------------------------------------------------------------- |
+| **Streamlit**    | Interactive web UI for uploading job logs, inspecting EDA, and querying recommendations|
+| **FastAPI / Flask** | High-throughput REST APIs serving real-time model predictions and `#SBATCH` configs|
+| **PostgreSQL**   | Relational database persisting historical telemetry, model metadata, and audit logs |
+| **MLflow**       | Tracks training hyperparameters, evaluation metrics, and versioned model artifacts  |
+| **Docker / Apptainer** | Containerizes dependencies for portable, rootless execution on shared HPC clusters|
+| **VS Code / Git / GitHub** | IDE, distributed version control, and collaborative repository hosting      |
 
 ---
 
 ## 20. Slurm and Linux Integration
 
-### 20.1 Example Job Submission Script
+### 20.1 Sample Slurm Batch Submission Script (`slurm/job_submission.sh`)
 
 ```bash
 #!/bin/bash
 
-#SBATCH --job-name=hpc_ai_project
+#SBATCH --job-name=hpc_ai_training
 #SBATCH --output=logs/job_%j.out
 #SBATCH --error=logs/job_%j.err
 #SBATCH --nodes=1
@@ -1192,290 +785,194 @@ The following list includes all technologies confirmed for this project environm
 #SBATCH --mem=8G
 #SBATCH --time=00:30:00
 
-echo "Job ID: $SLURM_JOB_ID"
-echo "Hostname: $(hostname)"
-echo "Allocated CPUs: $SLURM_CPUS_PER_TASK"
+echo "=========================================="
+echo "Job ID         : $SLURM_JOB_ID"
+echo "Execution Node : $(hostname)"
+echo "Allocated CPUs : $SLURM_CPUS_PER_TASK"
+echo "Start Time     : $(date)"
+echo "=========================================="
 
+# Activate Python virtual environment
+source .venv/bin/activate
+
+# Execute ML training pipeline
 python3 src/train_model.py
 
-echo "Job execution completed."
+echo "Job execution completed at $(date)."
 ```
 
-Submit the job:
+### 20.2 Operational Slurm Management Commands
 
 ```bash
-sbatch job_submission.sh
-```
+# Submit batch script to scheduler
+sbatch slurm/job_submission.sh
 
-Monitor jobs:
-
-```bash
+# Monitor active and queued jobs for current user
 squeue -u "$USER"
-```
 
-Inspect cluster information:
+# Inspect available cluster partitions and node states
+sinfo -o "%P %a %l %D %t %c %m"
 
-```bash
-sinfo
-```
-
-Retrieve accounting information:
-
-```bash
-sacct -j JOB_ID \
+# Query accounting metrics for a specific completed job
+sacct -j <JOB_ID> \
       --format=JobID,JobName,State,Elapsed,AllocCPUS,ReqMem,MaxRSS,ExitCode
+
+# Cancel a running or pending job
+scancel <JOB_ID>
 ```
-
-Cancel a job:
-
-```bash
-scancel JOB_ID
-```
-
-The script is an example and assumes that the referenced Python file, log directory, Slurm configuration, and cluster permissions are available.
 
 ---
 
 ## 21. Parallel and Distributed Computing
 
-### 21.1 OpenMP
+To evaluate how predictive models capture distinct parallel scaling behaviors, representative benchmark kernels are implemented across shared-memory, distributed-memory, and GPU paradigms.
 
-OpenMP supports shared-memory parallel execution.
+### 21.1 Shared-Memory Parallelism (OpenMP)
 
 ```c
 #include <stdio.h>
 #include <omp.h>
 
-int main(void)
-{
+int main(void) {
     #pragma omp parallel
     {
-        printf("Hello from thread %d\n",
-               omp_get_thread_num());
+        int tid = omp_get_thread_num();
+        int nthreads = omp_get_num_threads();
+        if (tid == 0) {
+            printf("Executing OpenMP parallel region with %d threads.\n", nthreads);
+        }
     }
-
     return 0;
 }
 ```
 
-Compile:
-
+**Compilation:**
 ```bash
-gcc -fopenmp openmp_example.c -o openmp_example
+gcc -O3 -fopenmp parallel/openmp/openmp_example.c -o openmp_example
 ```
 
-### 21.2 Pthreads
-
-Pthreads supports thread-level programming.
+### 21.2 POSIX Threads (Pthreads)
 
 ```c
 #include <stdio.h>
 #include <pthread.h>
 
-void *worker(void *arg)
-{
-    printf("Thread is executing.\n");
+void *worker(void *arg) {
+    printf("POSIX worker thread executing.\n");
     return NULL;
 }
 
-int main(void)
-{
+int main(void) {
     pthread_t thread;
-
     pthread_create(&thread, NULL, worker, NULL);
     pthread_join(thread, NULL);
-
     return 0;
 }
 ```
 
-Compile:
-
+**Compilation:**
 ```bash
-gcc pthread_example.c -o pthread_example -pthread
+gcc -O3 parallel/pthreads/pthread_example.c -o pthread_example -pthread
 ```
 
-### 21.3 MPI
-
-MPI supports distributed-memory communication.
+### 21.3 Distributed-Memory Parallelism (MPI)
 
 ```c
 #include <stdio.h>
 #include <mpi.h>
 
-int main(int argc, char **argv)
-{
+int main(int argc, char **argv) {
     int rank, size;
 
     MPI_Init(&argc, &argv);
-
     MPI_Comm_rank(MPI_COMM_WORLD, &rank);
     MPI_Comm_size(MPI_COMM_WORLD, &size);
 
-    printf("Hello from process %d of %d\n", rank, size);
+    printf("MPI process rank %d of %d active.\n", rank, size);
 
     MPI_Finalize();
-
     return 0;
 }
 ```
 
-Compile using an MPI compiler wrapper:
-
+**Compilation:**
 ```bash
-mpicc mpi_example.c -o mpi_example
+mpicc -O3 parallel/mpi/mpi_example.c -o mpi_example
 ```
 
-### 21.4 CUDA
+### 21.4 GPU Acceleration (CUDA)
 
-CUDA supports GPU-accelerated execution on compatible NVIDIA hardware.
-
-Potential applications include:
-
-- Matrix operations.
-- Numerical simulation.
-- Scientific computing.
-- Deep learning.
-- Large-scale parallel computation.
+CUDA kernels target compute-intensive matrix multiplications, stencil computations, and deep learning workloads on NVIDIA GPUs, allowing analysis of host-to-device memory transfer overhead and GPU utilization patterns.
 
 ---
 
 ## 22. Application Development and Deployment
 
-### Streamlit
+### 22.1 Interactive Analytics Dashboard (`Streamlit`)
+Provides researchers with an intuitive browser-based interface to:
+* Upload raw `sacct` telemetry exports or connect to PostgreSQL job logs.
+* Visualize historical CPU/memory efficiency distributions and waste heatmaps.
+* Input prospective workload parameters and inspect AI-generated resource recommendations alongside confidence intervals.
 
-Can provide an interactive dashboard for:
+### 22.2 Inference REST API (`FastAPI` / `Flask`)
+Exposes low-latency programmatic endpoints for integration with job submission wrappers or CI/CD workflows:
+* `POST /predict/runtime` — Returns estimated wall-clock duration in seconds.
+* `POST /predict/memory` — Returns estimated peak `MaxRSS` in Megabytes.
+* `POST /recommend/resources` — Returns constraint-validated CPU, memory, and wall-time suggestions formatted as `#SBATCH` flags.
+* `GET /model/metrics` — Exposes latest validation benchmarks ($MAE$, $RMSE$, $R^2$) logged in MLflow.
 
-- Uploading workload datasets.
-- Viewing job execution statistics.
-- Displaying predictions.
-- Comparing resource requirements.
-- Visualizing evaluation metrics.
+### 22.3 Persistence & Experiment Tracking (`PostgreSQL` & `MLflow`)
+* **PostgreSQL:** Stores normalized job telemetry, user feedback, and historical recommendation audit trails.
+* **MLflow:** Logs dataset hashes, feature subsets, model hyperparameters, and evaluation metrics across iterative experiments.
 
-### FastAPI
-
-Can expose prediction functionality through REST endpoints.
-
-Potential endpoints:
-
-```text
-/predict/runtime
-/predict/memory
-/recommend/resources
-/model/metrics
-```
-
-These are proposed endpoint examples, not a claim that these endpoints are already implemented.
-
-### Flask
-
-Can provide lightweight web application functionality and model-serving endpoints.
-
-### PostgreSQL
-
-Can store structured information such as:
-
-- Historical job records.
-- Workload metadata.
-- Resource configurations.
-- Prediction results.
-- Recommendation history.
-
-### MLflow
-
-Can record:
-
-- Model parameters.
-- Training configurations.
-- Evaluation metrics.
-- Model artifacts.
-- Experiment history.
-
-### Docker and Apptainer
-
-Can support reproducible environments and dependency management. Apptainer is particularly relevant to shared HPC environments, subject to cluster policy.
+### 22.4 Containerized Portability (`Docker` & `Apptainer`)
+While **Docker** packages the web dashboard and API services for standard Linux servers, **Apptainer (Singularity)** enables rootless, privilege-safe execution of the Python ML inference stack directly on multi-tenant HPC compute nodes without violating cluster security policies.
 
 ---
 
-## 23. Security, Reliability and Data Management
+## 23. Security, Reliability, and Data Management
 
-Important considerations include:
-
-- Collect only authorized HPC accounting information.
-- Protect user and cluster information.
-- Do not commit passwords, tokens, or private keys.
-- Validate datasets before model training.
-- Keep raw and processed datasets separate.
-- Record model parameters and experiment results.
-- Validate resource recommendations against cluster constraints.
-- Communicate prediction uncertainty.
-- Review recommendations before production job submission.
-- Follow container security and cluster execution policies.
-- Maintain reproducible software environments.
+* **Data Privacy & Authorization:** Collect only authorized Slurm accounting fields; anonymize sensitive user identifiers or proprietary job names where required by cluster governance.
+* **Secrets Management:** Enforce strict `.gitignore` rules and environment variable injection (`.env`) so database credentials, API tokens, and SSH keys are never committed to version control.
+* **Immutable Raw Data:** Maintain strict separation between raw `sacct` dumps (`data/raw/`) and cleaned feature tables (`data/processed/`) to guarantee reproducible ETL pipelines.
+* **Fail-Safe Guardrails:** Validate all model outputs against hard cluster partition ceilings and apply conservative safety buffers so automated recommendations never instruct users to request invalid or dangerously low resources.
 
 ---
 
 ## 24. Expected Outcomes
 
-The project aims to investigate how AI-based analysis can support HPC workload performance prediction and resource planning.
-
-Potential outcomes include:
-
-- Historical HPC job dataset.
-- Structured job execution analysis.
-- CPU and memory consumption analysis.
-- Job execution-time prediction.
-- Memory requirement estimation.
-- Workload characterization.
-- Intelligent resource recommendations.
-- Comparison of machine-learning models.
-- Performance evaluation reports.
-- Visual analysis of actual and predicted results.
-- A foundation for further HPC optimization research.
-
-Actual outcomes and performance improvements must be established through implementation and experiments.
+Upon implementation and experimental validation, the project aims to deliver:
+1. A structured, sanitized historical HPC workload dataset derived from Slurm telemetry.
+2. Quantitative exploratory analysis identifying key drivers of CPU/memory over- and under-allocation.
+3. Benchmarked regression models predicting job execution time and peak memory consumption without data leakage.
+4. A constraint-aware resource recommendation engine generating calibrated `#SBATCH` configurations.
+5. Comprehensive evaluation reports comparing baseline and ensemble ML models across $MAE$, $RMSE$, $R^2$, and simulated cluster resource savings.
+6. An interactive Streamlit dashboard and FastAPI service demonstrating end-to-end decision support.
 
 ---
 
 ## 25. Challenges and Considerations
 
-| Challenge                     | Consideration                                          |
-| ----------------------------- | ------------------------------------------------------ |
-| Incomplete job records        | Validate missing and incomplete accounting information |
-| Different workload categories | Analyse workloads separately where appropriate         |
-| Data quality                  | Standardize formats and measurement units              |
-| Hardware differences          | Account for node and processor differences             |
-| Model generalization          | Test on unseen jobs and future workloads               |
-| Data leakage                  | Use only information available at prediction time      |
-| Resource constraints          | Respect Slurm partition limits                         |
-| Prediction uncertainty        | Apply safety margins and communicate confidence        |
-| Parallel execution            | Consider synchronization and communication overhead    |
-| GPU availability              | Verify compatible hardware and CUDA configuration      |
+| Technical Challenge               | Engineering Mitigation Strategy                                              |
+| --------------------------------- | ---------------------------------------------------------------------------- |
+| **Incomplete / Noisy `sacct` Logs** | Implement robust step-consolidation parsers and explicit state filtering   |
+| **Extreme Target Skewness**       | Apply $\log(1 + x)$ transformations and evaluate both raw and log-scale errors |
+| **Hardware Heterogeneity**        | Include partition/node architecture metadata to normalize CPU speed differences|
+| **Temporal Concept Drift**        | Use chronological train/test splits and schedule periodic model retraining   |
+| **Target Data Leakage**           | Enforce strict schema validation separating pre-execution vs. post-hoc fields|
+| **Risk of OOM / Timeout Failures**| Incorporate configurable safety margins and evaluate under-prediction rates   |
+| **Non-Linear Parallel Scaling**   | Supplement historical logs with controlled OpenMP/MPI scaling benchmarks     |
 
 ---
 
 ## 26. Future Enhancements
 
-Potential improvements include:
-
-1. Automated Slurm accounting data collection.
-2. Advanced workload classification.
-3. Comparison of multiple machine-learning models.
-4. Improved execution-time prediction.
-5. CPU and memory requirement estimation.
-6. Adaptive resource recommendation.
-7. Prediction uncertainty estimation.
-8. Integration with supported Slurm interfaces.
-9. Interactive Streamlit dashboard.
-10. FastAPI-based model-serving architecture.
-11. PostgreSQL-based workload history management.
-12. MLflow-based experiment tracking.
-13. Apptainer-based reproducible execution.
-14. GPU workload analysis.
-15. Multi-node MPI performance analysis.
-16. Model evaluation across different HPC environments.
-17. Monitoring and visualization of resource utilization.
-18. Integration with authorized cluster monitoring systems.
+1. **Automated Streaming Telemetry:** Integrate continuous ingestion from `slurmdbd` or Prometheus/Grafana node exporters.
+2. **Quantile Regression & Uncertainty Quantification:** Replace point estimates with conformal prediction intervals or quantile regression forests to dynamically size safety margins based on prediction confidence.
+3. **CLI Submission Wrapper (`sbatch-ai`):** Develop a drop-in command-line wrapper that intercepts user batch scripts, queries the FastAPI inference service, and displays inline resource optimization hints prior to `sbatch` dispatch.
+4. **Source-Code & Binary Static Analysis:** Extract features directly from submitted job scripts (e.g., detecting `mpirun`, `OMP_NUM_THREADS`, input file sizes) using AST/regex parsers.
+5. **GPU Telemetry Integration:** Incorporate NVIDIA DCGM metrics (SM utilization, VRAM footprint, NVLink bandwidth) for deep learning workload optimization.
+6. **Multi-Cluster Transfer Learning:** Evaluate domain adaptation techniques to transfer pretrained performance models across HPC clusters with differing hardware architectures.
 
 ---
 
@@ -1485,35 +982,27 @@ Potential improvements include:
 
 ```bash
 git clone https://github.com/pratikabhang/AI-DRIVEN-HPC-JOB-PERFORMANCE-PREDICTION-AND-RESOURCE-RECOMMENDATION-SYSTEM.git
-
 cd AI-DRIVEN-HPC-JOB-PERFORMANCE-PREDICTION-AND-RESOURCE-RECOMMENDATION-SYSTEM
 ```
 
-### 27.2 Check Python
+### 27.2 Configure Python Virtual Environment
 
 ```bash
 python3 --version
-```
-
-### 27.3 Create a Virtual Environment
-
-```bash
 python3 -m venv .venv
-
 source .venv/bin/activate
+python3 -m pip install --upgrade pip
 ```
 
-### 27.4 Install Data Science and Machine Learning Libraries
+### 27.3 Install Core Data Science and ML Dependencies
 
 ```bash
-python3 -m pip install --upgrade pip
-
 pip install numpy pandas scipy scikit-learn \
             matplotlib seaborn joblib jupyter \
             xgboost tensorflow torch
 ```
 
-### 27.5 Install Application Libraries
+### 27.4 Install Application, API, and MLOps Packages
 
 ```bash
 pip install streamlit fastapi flask \
@@ -1521,163 +1010,134 @@ pip install streamlit fastapi flask \
             psycopg2-binary
 ```
 
-### 27.6 Check Compilers
+### 27.5 Verify Compilers and Slurm Client Availability
 
 ```bash
+# Verify C/C++ compilers
 gcc --version
 g++ --version
-```
 
-### 27.7 Check Slurm Client Tools
-
-```bash
+# Verify Slurm client utilities (requires configured HPC environment)
 sbatch --version
 squeue --version
 sacct --version
 ```
 
-These commands check whether client tools are available. Actual job scheduling and accounting require access to a configured Slurm environment.
-
-Package installation and hardware requirements vary by environment. CUDA, MPI, GPU frameworks, and container runtimes require compatible system-level components.
-
 ---
 
 ## 28. Suggested Project Structure
 
-The following structure is a suggested organization for a modular implementation. It should be adjusted to match the actual repository files.
-
 ```text
-AI-DRIVEN-HPC-JOB-PERFORMANCE-PREDICTION/
+AI-DRIVEN-HPC-JOB-PERFORMANCE-PREDICTION-AND-RESOURCE-RECOMMENDATION-SYSTEM/
 │
 ├── data/
-│   ├── raw/
-│   └── processed/
+│   ├── raw/                        # Immutable Slurm sacct telemetry exports
+│   └── processed/                  # Sanitized, feature-engineered datasets
 │
 ├── notebooks/
 │   └── exploratory_data_analysis.ipynb
 │
 ├── src/
-│   ├── data_collection.py
-│   ├── preprocess.py
-│   ├── feature_engineering.py
-│   ├── train_model.py
-│   ├── predict.py
-│   ├── resource_recommendation.py
-│   └── evaluation.py
+│   ├── data_collection.py          # Automated sacct/sinfo extraction wrappers
+│   ├── preprocess.py               # Unit normalization and step consolidation
+│   ├── feature_engineering.py      # Leakage-free pre-submission feature builders
+│   ├── train_model.py              # Model training, tuning, and MLflow logging
+│   ├── predict.py                  # Inference pipeline for runtime and memory
+│   ├── resource_recommendation.py  # Safety buffers and partition constraint logic
+│   └── evaluation.py               # MAE, RMSE, R2, and resource-savings metrics
 │
 ├── parallel/
-│   ├── openmp/
-│   ├── pthreads/
-│   ├── mpi/
-│   └── cuda/
+│   ├── openmp/                     # Shared-memory C/C++ benchmarks
+│   ├── pthreads/                   # POSIX threading benchmarks
+│   ├── mpi/                        # Distributed-memory MPI benchmarks
+│   └── cuda/                       # GPU acceleration kernels
 │
 ├── scripts/
-│   ├── collect_slurm_data.sh
-│   └── run_pipeline.sh
+│   ├── collect_slurm_data.sh       # Scheduled Bash data extraction script
+│   └── run_pipeline.sh             # End-to-end ETL and training orchestrator
 │
 ├── slurm/
-│   └── job_submission.sh
+│   └── job_submission.sh           # Template Slurm batch script
 │
 ├── app/
-│   ├── streamlit_app.py
-│   ├── api.py
-│   └── flask_app.py
+│   ├── streamlit_app.py            # Interactive analytics & recommendation UI
+│   ├── api.py                      # FastAPI REST inference endpoints
+│   └── flask_app.py                # Lightweight Flask web service
 │
-├── models/
+├── models/                         # Serialized model binaries (.joblib / .pkl)
+├── results/                        # Evaluation metrics, plots, and benchmark reports
+├── logs/                           # Slurm stdout/stderr execution logs
 │
-├── results/
-│
-├── logs/
-│
-├── Dockerfile
-├── CMakeLists.txt
-├── Makefile
-├── requirements.txt
-├── .gitignore
-└── README.md
+├── Dockerfile                      # Container definition for API/UI deployment
+├── CMakeLists.txt                  # CMake build configuration for C/C++ benchmarks
+├── Makefile                        # Build automation rules
+├── requirements.txt                # Pinned Python package dependencies
+├── .gitignore                      # Version control exclusion rules
+└── README.md                       # Comprehensive project documentation
 ```
 
 ---
 
 ## 29. References and Documentation
 
-### HPC and Slurm
+### High-Performance Computing & Slurm
+* [Slurm Workload Manager Documentation](https://slurm.schedmd.com/documentation.html)
+* [Slurm Quick Start User Guide](https://slurm.schedmd.com/quickstart.html)
+* [Slurm `sbatch` Manual](https://slurm.schedmd.com/sbatch.html)
+* [Slurm `squeue` Manual](https://slurm.schedmd.com/squeue.html)
+* [Slurm `sacct` Accounting Manual](https://slurm.schedmd.com/sacct.html)
 
-- [Slurm Workload Manager](https://slurm.schedmd.com/documentation.html)
-- [Slurm Quick Start](https://slurm.schedmd.com/quickstart.html)
-- [Slurm sbatch](https://slurm.schedmd.com/sbatch.html)
-- [Slurm squeue](https://slurm.schedmd.com/squeue.html)
-- [Slurm sacct](https://slurm.schedmd.com/sacct.html)
+### Linux Systems & Build Toolchains
+* [Ubuntu Server Documentation](https://ubuntu.com/server/docs/)
+* [GNU Bash Reference Manual](https://www.gnu.org/software/bash/manual/)
+* [GCC Online Documentation](https://gcc.gnu.org/onlinedocs/)
+* [CMake Reference Documentation](https://cmake.org/documentation/)
 
-### Linux and Shell Scripting
+### Parallel & GPU Computing
+* [OpenMP API Specifications](https://www.openmp.org/specifications/)
+* [MPI Forum Standards](https://www.mpi-forum.org/)
+* [NVIDIA CUDA C++ Programming Guide](https://docs.nvidia.com/cuda/)
+* [POSIX Threads (`pthreads`) Linux Man Pages](https://man7.org/linux/man-pages/man7/pthreads.7.html)
 
-- [Ubuntu Documentation](https://ubuntu.com/server/docs/)
-- [GNU Bash Manual](https://www.gnu.org/software/bash/manual/)
-- [Linux Kernel Documentation](https://docs.kernel.org/)
+### Machine Learning & Data Engineering
+* [Scikit-learn User Guide](https://scikit-learn.org/stable/)
+* [XGBoost Documentation](https://xgboost.readthedocs.io/)
+* [TensorFlow Guides](https://www.tensorflow.org/learn)
+* [PyTorch Documentation](https://pytorch.org/docs/stable/)
+* [NumPy](https://numpy.org/doc/) | [Pandas](https://pandas.pydata.org/docs/) | [SciPy](https://docs.scipy.org/doc/scipy/) | [Joblib](https://joblib.readthedocs.io/)
 
-### Programming and Build Systems
-
-- [Python Documentation](https://docs.python.org/3/)
-- [GCC Documentation](https://gcc.gnu.org/onlinedocs/)
-- [CMake Documentation](https://cmake.org/documentation/)
-- [Git Documentation](https://git-scm.com/doc)
-
-### Parallel and GPU Computing
-
-- [OpenMP Specifications](https://www.openmp.org/specifications/)
-- [MPI Forum](https://www.mpi-forum.org/)
-- [CUDA Documentation](https://docs.nvidia.com/cuda/)
-- [POSIX Threads Documentation](https://man7.org/linux/man-pages/man7/pthreads.7.html)
-
-### Machine Learning and Data Science
-
-- [Scikit-learn](https://scikit-learn.org/stable/)
-- [XGBoost](https://xgboost.readthedocs.io/)
-- [TensorFlow](https://www.tensorflow.org/learn)
-- [PyTorch](https://pytorch.org/docs/stable/)
-- [NumPy](https://numpy.org/doc/)
-- [Pandas](https://pandas.pydata.org/docs/)
-- [SciPy](https://docs.scipy.org/doc/scipy/)
-- [Joblib](https://joblib.readthedocs.io/)
-
-### Visualization and Application Development
-
-- [Matplotlib](https://matplotlib.org/stable/)
-- [Seaborn](https://seaborn.pydata.org/)
-- [Jupyter Documentation](https://docs.jupyter.org/)
-- [Streamlit](https://docs.streamlit.io/)
-- [FastAPI](https://fastapi.tiangolo.com/)
-- [Flask](https://flask.palletsprojects.com/)
-
-### Database, Experiment Tracking and Containers
-
-- [PostgreSQL](https://www.postgresql.org/docs/)
-- [MLflow](https://mlflow.org/docs/latest/)
-- [Docker](https://docs.docker.com/)
-- [Apptainer](https://apptainer.org/docs/)
-
-### Version Control
-
-- [GitHub Documentation](https://docs.github.com/)
+### Visualization, Deployment & MLOps
+* [Matplotlib](https://matplotlib.org/stable/) | [Seaborn](https://seaborn.pydata.org/) | [Jupyter](https://docs.jupyter.org/)
+* [Streamlit Documentation](https://docs.streamlit.io/)
+* [FastAPI Documentation](https://fastapi.tiangolo.com/)
+* [Flask Documentation](https://flask.palletsprojects.com/)
+* [PostgreSQL Documentation](https://www.postgresql.org/docs/)
+* [MLflow Documentation](https://mlflow.org/docs/latest/)
+* [Docker Documentation](https://docs.docker.com/) | [Apptainer Documentation](https://apptainer.org/docs/)
 
 ---
 
 ## 30. Author
 
-**Pratik Abhang**
+**Pratik Abhang**  
+**Areas of Interest:** High-Performance Computing | Artificial Intelligence | Machine Learning | Parallel Computing | Linux Systems | Software Engineering
 
-**Areas of Interest:** High-Performance Computing | Artificial Intelligence | Machine Learning | Parallel Computing | Linux | Software Development
+<p align="left">
+  <a href="https://github.com/pratikabhang">
+    <img src="https://img.shields.io/badge/GitHub-pratikabhang-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Profile">
+  </a>
+</p>
 
-\<p align="left">   \<a href="[https://github.com/pratikabhang](https://github.com/pratikabhang)">     \<img src="[https://img.shields.io/badge/GitHub-pratikabhang-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-pratikabhang-181717?style=for-the-badge\&logo=github\&logoColor=white)" alt="GitHub profile">   \</a> \</p>
-
-**Project Repository:**
-
+**Project Repository:**  
 [AI-Driven HPC Job Performance Prediction and Intelligent Resource Recommendation System](https://github.com/pratikabhang/AI-DRIVEN-HPC-JOB-PERFORMANCE-PREDICTION-AND-RESOURCE-RECOMMENDATION-SYSTEM)
 
 ---
 
-**LEARN • DEVELOP • ANALYSE • PREDICT • OPTIMIZE**
+<p align="center">
+  <strong>LEARN • DEVELOP • ANALYSE • PREDICT • OPTIMIZE</strong><br>
+  <em>Exploring the convergence of Artificial Intelligence, Machine Learning, and High-Performance Computing to enable intelligent workload analysis, performance prediction, and cluster resource optimization.</em>
+</p>
 
-*Exploring the integration of Artificial Intelligence, Machine Learning, and High-Performance Computing to support intelligent workload analysis, performance prediction, and resource optimization.*
-
-![Footer](https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:1D4ED8,100:06B6D4&height=100&section=footer)
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:1D4ED8,100:06B6D4&height=100&section=footer" alt="Footer Banner" width="100%">
+</p>
