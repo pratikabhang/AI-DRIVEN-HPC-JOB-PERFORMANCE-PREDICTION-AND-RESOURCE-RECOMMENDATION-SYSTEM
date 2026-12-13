@@ -31,13 +31,7 @@
 
 ---
 
-
-> **Consolidated project document** — merges the technical/project-design document and the HPC AI Advisor implementation README. The technical chapters below describe the system design; the implementation notes distinguish what the supplied project README reports as implemented, what is optional, and what remains unverified.
-
 ## Executive Summary
-
-> **Rendering note:** The header artwork and badges are remotely generated image assets. They remain in the Markdown as supplied and require an internet connection to render. The technical design chapters are retained alongside the implementation evidence and limitations so that proposed components are not mistaken for verified implementation.
-
 
 The project combines High-Performance Computing (HPC), Slurm workload management, benchmark execution, and machine learning to help users estimate job runtime and memory requirements before submission. It follows the operational loop:
 
@@ -167,7 +161,7 @@ Details: `reports/acceptance_report.md`, `docs/07_TESTING_AND_TRACEABILITY.md`.
 | 4 | Pratik Abhang | 260740150018 | pratiksunilabhang@gmail.com | Team Member |
 | 5 | Shubhangi Khavle | 260740150025 | shubhangikhavle13@gmail.com | Team Member |
 
-Repository: https://github.com/pratikabhang/CDAC-ACC-HPC-AI-PROJECT
+Repository: https://github.com/pratikabhang/AI-DRIVEN-HPC-JOB-PERFORMANCE-PREDICTION-AND-RESOURCE-RECOMMENDATION-SYSTEM
 
 License: MIT (see `LICENSE`).
 
@@ -176,12 +170,9 @@ License: MIT (see `LICENSE`).
 (`make` in that folder). `docs/build_scripts/` regenerates them (`make_facts.py`, then the `build_*.js` scripts). `screenshots/` - real screenshots of the dashboard taken from real SLURM jobs on an emulated
 master + 3 workers (`python scripts/take_screenshots.py`).
 
-### Repository references appearing in the source documents
+### Canonical project repository
 
-- Implementation README: https://github.com/pratikabhang/CDAC-ACC-HPC-AI-PROJECT
-- Technical design document: https://github.com/pratikabhang/AI-DRIVEN-HPC-JOB-PERFORMANCE-PREDICTION-AND-RESOURCE-RECOMMENDATION-SYSTEM
-
-These are both retained because the supplied documents name different repositories. Verify the intended canonical repository before submitting or publishing the final report.
+[AI-Driven HPC Job Performance Prediction and Resource Recommendation System](https://github.com/pratikabhang/AI-DRIVEN-HPC-JOB-PERFORMANCE-PREDICTION-AND-RESOURCE-RECOMMENDATION-SYSTEM)
 
 ---
 
@@ -1289,24 +1280,6 @@ AI-DRIVEN-HPC-JOB-PERFORMANCE-PREDICTION-AND-RESOURCE-RECOMMENDATION-SYSTEM/
 [AI-Driven HPC Job Performance Prediction and Intelligent Resource Recommendation System](https://github.com/pratikabhang/AI-DRIVEN-HPC-JOB-PERFORMANCE-PREDICTION-AND-RESOURCE-RECOMMENDATION-SYSTEM)
 
 ---
-
-
----
-
-## Final Publication Checklist
-
-Before treating this as a formally verified project report, check the repository and attach evidence for the following:
-
-- [ ] Confirm the canonical GitHub repository and project/version tag.
-- [ ] Run the current test suite and replace the conflicting 249 / 172 counts with the verified result.
-- [ ] Attach the latest acceptance report and test log.
-- [ ] Clearly label archived 1-vCPU measurements separately from measurements collected on the target multi-node cluster.
-- [ ] Run the cluster pipeline on the actual target cluster before making multi-node scaling claims.
-- [ ] Keep CUDA, OpenVINO, Streamlit, FastAPI, PostgreSQL, MLflow, XGBoost, TensorFlow, and PyTorch labelled as optional/proposed unless the delivered repository and test evidence confirm they are implemented and tested.
-- [ ] Preserve the limitations on model generalisation and the fixed-validation MAPE result when presenting model performance.
-- [ ] Confirm team details, guide name, and contact information before external publication.
-
-**Editorial rule:** Do not present illustrative recommendation values, proposed architecture components, archived single-node results, or unverified optional features as live cluster results or production-validated capabilities.
 
 ---
 
