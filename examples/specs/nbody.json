@@ -1,0 +1,5 @@
+{"name": "nbody", "description": "Direct-summation N-body (OpenMP). Compute bound; cost ~ bodies^2 x steps.",
+ "command": ["build/examples/nbody", "{bodies}", "{steps}"], "parallelism": "openmp",
+ "params": [{"name": "bodies", "kind": "int", "min": 500, "max": 8000, "scale": "log", "role": "size"},
+            {"name": "steps", "kind": "int", "min": 2, "max": 60, "scale": "log", "role": "size"}],
+ "runtime_regex": "ELAPSED_SEC=([0-9.eE+-]+)", "profile_time_limit_sec": 120}

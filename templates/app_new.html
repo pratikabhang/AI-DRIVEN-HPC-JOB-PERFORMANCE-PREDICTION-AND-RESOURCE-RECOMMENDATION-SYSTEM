@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% block title %}Register application{% endblock %}
+{% block content %}
+<h2>Register an application</h2>
+{% if not allowed %}<div class="alert warn">Web registration is disabled. Use <code>hpcadv app add FILE.json</code> (examples in <code>examples/specs/</code>) or enable <code>[generic] allow_web_registration</code>.</div>{% endif %}
+{% for e in errors %}<div class="alert bad">{{ e }}</div>{% endfor %}
+<form method="post" class="card">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="fieldrow">
+ <label>Name<input name="name" value="{{ form.get('name','') }}" placeholder="my_solver"></label>
+ <label>Parallelism<select name="parallelism">{% for p in ['serial','openmp','mpi','hybrid'] %}<option {{ 'selected' if form.get('parallelism')==p }}>{{ p }}</option>{% endfor %}</select></label>
+ <label>Per-run limit when profiling (s)<input name="profile_time_limit_sec" value="{{ form.get('profile_time_limit_sec','300') }}"></label>
+</div>
+<label>Description<input name="description" value="{{ form.get('description','') }}"></label>
+<label>Command - one token per line (program first). Use <code>{param}</code>, <code>{threads}</code>, <code>{ranks}</code> as placeholders
+<textarea name="command" rows="5" placeholder="build/bin/my_solver&#10;--grid={n}&#10;--steps={steps}">{{ form.get('command','') }}</textarea></label>
+<div class="fieldrow">
+ <label>Runtime regex (one group = seconds, optional)<input name="runtime_regex" value="{{ form.get('runtime_regex','') }}" placeholder="ELAPSED_SEC=([0-9.eE+-]+)"></label>
+ <label>Success regex (optional)<input name="success_regex" value="{{ form.get('success_regex','') }}"></label>
+</div>
+<h3>Inputs that change the cost</h3>
+<table class="compact"><tr><th>name</th><th>kind</th><th>min</th><th>max</th><th>scale</th><th>role</th><th>choices (comma separated)</th></tr>
+{% for i in rows %}<tr>
+<td><input name="pname{{ i }}" value="{{ form.get('pname%d'|format(i),'') }}" size="10"></td>
+<td><select name="pkind{{ i }}">{% for k in ['int','float','choice'] %}<option {{ 'selected' if form.get('pkind%d'|format(i))==k }}>{{ k }}</option>{% endfor %}</select></td>
+<td><input name="pmin{{ i }}" value="{{ form.get('pmin%d'|format(i),'') }}" size="8"></td>
+<td><input name="pmax{{ i }}" value="{{ form.get('pmax%d'|format(i),'') }}" size="8"></td>
+<td><select name="pscale{{ i }}"><option>log</option><option {{ 'selected' if form.get('pscale%d'|format(i))=='linear' }}>linear</option></select></td>
+<td><select name="prole{{ i }}"><option>size</option><option {{ 'selected' if form.get('prole%d'|format(i))=='option' }}>option</option></select></td>
+<td><input name="pchoices{{ i }}" value="{{ form.get('pchoices%d'|format(i),'') }}" size="16"></td></tr>{% endfor %}</table>
+<p class="muted">min/max are the range that will be profiled; predictions outside it are flagged as extrapolation. <b>size</b> = changes the amount of work, <b>option</b> = changes behaviour only.</p>
+<button class="btn" {{ 'disabled' if not allowed }}>Register</button>
+</form>
+{% endblock %}

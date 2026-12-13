@@ -1,0 +1,41 @@
+{
+  "model_load_sec": 0.049,
+  "predict": {
+    "median_ms": 35.22,
+    "p95_ms": 52.403,
+    "n": 100
+  },
+  "recommend": {
+    "median_ms": 74.592,
+    "p95_ms": 79.477,
+    "n": 20
+  },
+  "recommend_all_implementations": {
+    "median_ms": 70.677,
+    "p95_ms": 78.183,
+    "n": 10
+  },
+  "db_insert_workload": {
+    "median_ms": 2.342,
+    "p95_ms": 2.996,
+    "n": 200
+  },
+  "db_query_history": {
+    "median_ms": 0.791,
+    "p95_ms": 0.936,
+    "n": 50
+  },
+  "model_files_kb": {
+    "risk_v1.joblib": 393,
+    "runtime_v1.joblib": 7
+  },
+  "training_seconds": {
+    "runtime": 15.8,
+    "risk": 2.27
+  },
+  "process_peak_rss_mb": 147.5,
+  "machine": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+    "physical_cores": 1
+  }
+}

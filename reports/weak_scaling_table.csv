@@ -1,0 +1,17 @@
+application,n0,workers,input_size,runtime_sec,weak_efficiency
+matmul_omp,512,1,512,0.04548,1.0
+matmul_omp,512,2,648,0.13,0.34984
+matmul_omp,512,4,816,0.2617,0.17379
+matmul_omp,648,1,648,0.1215,1.0
+matmul_omp,648,2,816,0.29029,0.41854
+matmul_omp,648,4,1024,0.51841,0.23436
+matmul_omp,816,1,816,0.24468,1.0
+matmul_omp,816,2,1024,0.51393,0.4761
+matmul_mpi,512,1,512,0.06552,1.0
+matmul_mpi,512,2,648,0.13884,0.47189
+matmul_mpi,512,4,816,0.28388,0.23079
+matmul_mpi,648,1,648,0.12981,1.0
+matmul_mpi,648,2,816,0.27008,0.48064
+matmul_mpi,648,4,1024,0.54985,0.23609
+matmul_mpi,816,1,816,0.27081,1.0
+matmul_mpi,816,2,1024,0.50352,0.53783

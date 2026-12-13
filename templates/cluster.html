@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% from "_m.html" import chip, kpi, fnum %}
+{% block title %}Cluster nodes{% endblock %}
+{% block content %}
+{% set all_up = c.totals.nodes > 0 and c.totals.nodes_up == c.totals.nodes %}
+<div id="conn-banner" class="banner {{ 'ok' if (c.available and all_up) else ('warn' if c.available else 'bad') }}"><span class="live {{ 'on' if (c.available and all_up) else 'off' }}"></span>
+<div class="sp"><div class="bigtxt" id="conn-text">{% if not c.available %}SLURM is not reachable from this machine{% elif all_up %}All {{ c.totals.nodes }} worker nodes are connected{% else %}{{ c.totals.nodes_up }} of {{ c.totals.nodes }} worker nodes are connected{% endif %}</div>
+<div class="small muted">Controller (master): {{ c.master.name or '-' }} &middot; {{ 'UP' if c.master.up else 'not reachable' }} &mdash; {{ c.master.ping or c.reason }}</div></div>
+<button id="conn-test" type="button" class="sec">Run connectivity test</button><a class="dl" href="{{ url_for('download', name='cluster.json') }}">cluster.json</a></div>
+<div id="conn-result" class="small muted"></div>
+{% if not c.available %}<div class="alert warn"><div><b>SLURM is not queried.</b> {{ c.reason }}<br>The nodes shown are the ones declared in <code>config/config.toml</code>. Set <code>[scheduler] mode = "slurm"</code> and run the dashboard on the master node.</div></div>{% endif %}
+<div class="grid g4">{{ kpi('Cluster', c.cluster_name or '-', 'partition ' ~ c.partition) }}{{ kpi('Nodes connected', c.totals.nodes_up ~ ' / ' ~ c.totals.nodes, 'worker (compute) nodes') }}{{ kpi('CPU cores in use', c.totals.cpus_alloc ~ ' / ' ~ c.totals.cpus, 'allocated / total') }}{{ kpi('Queue', c.queue.running ~ ' running', c.queue.pending ~ ' pending') }}</div>
+<div class="card"><h2>Topology</h2>{{ topo }}</div>
+<div class="grid g4" data-live-cluster="1">
+<div class="nodecard"><h3>{{ c.master.name or 'masternode' }}</h3><div class="role">MASTER / controller node</div><span class="chip status {{ 'ok' if c.master.up else 'bad' }}"><span class="live {{ 'on' if c.master.up else 'off' }}"></span>{{ 'controller UP' if c.master.up else 'unreachable' }}</span>
+<ul class="small"><li>slurmctld (scheduler)</li><li>this dashboard</li><li>project code + NFS share</li><li>sbatch / squeue / sacct</li></ul></div>
+{% for n in c.nodes %}<div class="nodecard" data-node="{{ n.name }}"><h3><span class="live {{ 'on' if n.connected else 'off' }}"></span> {{ n.name }}</h3><div class="role">WORKER / compute node &middot; {{ n.address or '-' }}:{{ n.port }}</div>
+<span class="chip n-state b-{{ n.state }}">{{ n.state }}</span> <span class="small n-status">{{ n.status_text }}</span>
+<div class="bar-l"><span>CPU {{ n.cpus_alloc }} / {{ n.cpus }} cores</span><span>load <span class="n-load">{{ fnum(n.cpu_load, 2) }}</span></span></div><div class="bar" data-bar="cpu"><i data-pct="{{ (100 * n.cpus_alloc / n.cpus) if n.cpus else 0 }}"></i></div>
+<div class="bar-l"><span>Memory {{ n.mem_alloc_gb }} / {{ n.memory_gb }} GB</span><span>free {{ n.free_memory_gb if n.free_memory_gb is not none else '-' }}</span></div><div class="bar mem" data-bar="mem"><i data-pct="{{ (100 * n.mem_alloc_gb / n.memory_gb) if n.memory_gb else 0 }}"></i></div>
+<p class="small muted">running: <b class="n-jobs">{{ ('job ' ~ n.jobs|join(', ')) if n.jobs else 'idle' }}</b><br>slurmd, munge, NFS mount, Open MPI</p></div>{% endfor %}</div>
+<div class="card"><h2>Queue</h2>{% if c.queue.jobs %}<div class="tw"><table><thead><tr><th>Job id</th><th>Name</th><th>User</th><th>State</th><th>Elapsed</th><th>Nodes</th><th>Node list / reason</th></tr></thead><tbody>{% for j in c.queue.jobs %}<tr><td>{{ j.id }}</td><td>{{ j.name }}</td><td>{{ j.user }}</td><td>{{ chip(j.state) }}</td><td>{{ j.elapsed }}</td><td>{{ j.nodes }}</td><td>{{ j.reason }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="muted">The queue is empty.</p>{% endif %}</div>
+<div class="card"><h2>What runs where</h2><div class="tw"><table><thead><tr><th>Node</th><th>Runs</th><th>You do here</th></tr></thead><tbody>
+<tr><td><b>Master node</b></td><td>slurmctld, (slurmdbd + MariaDB), munge, NFS server, this dashboard, project code, compiler</td><td><code>./run_all.sh</code>, <code>make run</code>, <code>sbatch</code>, <code>hpcadv doctor --cluster</code></td></tr>
+<tr><td><b>Worker nodes</b></td><td>slurmd, munge, NFS client (shared project folder), Open MPI runtime, <code>time</code></td><td>nothing manually - SLURM starts the jobs there</td></tr></tbody></table></div></div>{% endblock %}

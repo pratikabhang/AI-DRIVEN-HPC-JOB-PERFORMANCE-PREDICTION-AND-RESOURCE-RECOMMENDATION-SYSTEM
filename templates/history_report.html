@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}SLURM history{% endblock %}
+{% block content %}
+<h2>SLURM history report</h2>
+<p class="muted">Analyse past jobs of <b>any</b> application: where time and memory were over- or under-requested, which jobs fail, how many core-hours are wasted.
+Create the input on the cluster (needs slurmdbd):</p>
+<p>Also see the <a href="{{ url_for('green.green_report') }}">carbon footprint report</a> for the same data.</p>
+<pre class="log">sacct -a -P --starttime=2025-01-01 --format={{ fmt }} &gt; sacct.csv</pre>
+{% for e in errors %}<div class="alert bad">{{ e }}</div>{% endfor %}
+<form method="post" enctype="multipart/form-data" class="card"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<input type="file" name="sacct"> <button class="btn">Analyse</button></form>
+{% if report %}
+<div class="row"><div class="card"><h3>{{ report.n_jobs }} finished jobs</h3><p>{{ report.states|tojson }}</p></div>
+<div class="card"><h3>{{ '%.1f'|format(report.core_hours) }} core-hours</h3><p>CPU time not used (idle cores): <b>{{ '%.1f'|format(report.wasted_core_hours) }} h ({{ '%.0f'|format(report.waste_pct) }}%)</b></p></div></div>
+<div class="card">{{ svg|safe }}</div>
+{% for a in report.applications %}<div class="card"><h3>{{ a.name }} <span class="muted">{{ a.jobs }} jobs, {{ '%.1f'|format(a.core_hours) }} core-hours</span></h3>
+<table class="compact"><tr><td>completed / timeout / OOM / failed</td><td>{{ a.completed }} / {{ a.timeouts }} / {{ a.oom }} / {{ a.failed }}</td></tr>
+<tr><td>runtime median / p95</td><td>{{ '%.0f'|format(a.elapsed_median) if a.elapsed_median else '-' }} s / {{ '%.0f'|format(a.elapsed_p95) if a.elapsed_p95 else '-' }} s</td></tr>
+<tr><td>median cores &middot; CPU efficiency</td><td>{{ '%.0f'|format(a.cpus_median) }} &middot; {{ '%.0f'|format(a.cpu_eff_median*100) ~ '%' if a.cpu_eff_median is not none else '-' }}</td></tr>
+<tr><td>memory requested (median) / peak used (p95)</td><td>{{ '%.2f'|format(a.req_mem_median_gb) if a.req_mem_median_gb else '-' }} GB / {{ '%.2f'|format(a.rss_p95_gb) if a.rss_p95_gb else '-' }} GB</td></tr></table>
+{% for s in a.suggestions %}<div class="alert warn">{{ s }}</div>{% endfor %}</div>{% endfor %}
+{% endif %}{% endblock %}

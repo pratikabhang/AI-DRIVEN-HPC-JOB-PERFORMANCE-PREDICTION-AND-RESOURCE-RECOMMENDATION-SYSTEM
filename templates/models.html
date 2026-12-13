@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}<div class="card"><h1>Model evaluation</h1>
+{% for kind in ['runtime','risk'] %}{% set m = active[kind] %}<h2>{{ kind|capitalize }} model</h2>
+{% if m %}<p>Active: <b>{{ m.version }}</b> ({{ m.algorithm }}), trained {{ m.trained_at }}, seed {{ m.random_seed }}, data hash {{ m.data_hash[:12] }}&hellip; <br>{{ m.n_train }} training / {{ m.n_validation }} fixed-validation rows; trained on synthetic data: <b>{{ m.trained_on_synthetic }}</b></p>
+<div class="table-wrap"><table><tr><th>candidate</th>{% if kind == 'runtime' %}<th>CV MAE</th><th>CV RMSE</th><th>CV MAPE %</th><th>CV R2</th><th>validation MAPE %</th>{% else %}<th>CV precision</th><th>CV recall</th><th>CV F1</th><th>ROC-AUC</th><th>validation F1</th>{% endif %}</tr>
+{% for name, v in m.cv_metrics.items() %}<tr><td>{{ name }}{% if name == m.algorithm %} <b>(selected)</b>{% endif %}</td>
+{% if kind == 'runtime' %}<td>{{ '%.4g'|format(v.mae) }}</td><td>{{ '%.4g'|format(v.rmse) }}</td><td>{{ '%.1f'|format(v.mape) }}</td><td>{{ '%.3f'|format(v.r2) }}</td><td>{{ '%.1f'|format(m.validation_metrics[name].mape) if m.validation_metrics.get(name) else '-' }}</td>
+{% else %}<td>{{ '%.3f'|format(v.precision) }}</td><td>{{ '%.3f'|format(v.recall) }}</td><td>{{ '%.3f'|format(v.f1) }}</td><td>{{ '%.3f'|format(v.roc_auc) }}</td><td>{{ '%.3f'|format(m.validation_metrics[name].f1) if m.validation_metrics.get(name) and m.validation_metrics[name].f1 is defined else '-' }}</td>{% endif %}</tr>{% endfor %}</table></div>
+{% if kind == 'risk' %}<p class="mut">{{ m.probability_note }}. Target: {{ m.target }}</p>{% endif %}{% else %}<p class="mut">No trained {{ kind }} model.</p>{% endif %}{% endfor %}</div>
+<div class="card"><h2>Version registry</h2><div class="table-wrap"><table><tr><th>kind</th><th>version</th><th>algorithm</th><th>status</th><th>trained</th><th>rows</th><th>notes</th></tr>
+{% for v in models %}<tr><td>{{ v.kind }}</td><td>{{ v.version }}</td><td>{{ v.algorithm }}</td><td>{{ v.status }}</td><td>{{ v.trained_at }}</td><td>{{ v.n_records }}</td><td>{{ v.notes }}</td></tr>{% endfor %}</table></div></div>{% endblock %}

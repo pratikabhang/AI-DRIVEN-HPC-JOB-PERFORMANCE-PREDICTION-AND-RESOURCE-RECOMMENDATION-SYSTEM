@@ -1,0 +1,4 @@
+{"name": "matmul_mpi", "description": "Dense matrix multiplication, MPI (multi-node capable).",
+ "command": ["build/bin/matmul_mpi", "{n}", "42"], "parallelism": "mpi",
+ "params": [{"name": "n", "kind": "int", "min": 256, "max": 4096, "scale": "log", "role": "size"}],
+ "runtime_regex": "RESULT,matmul_mpi,[0-9]+,[0-9]+,([0-9.eE+-]+),", "success_regex": "RESULT,matmul_mpi,[0-9]+,[0-9]+,[0-9.eE+-]+,OK", "profile_time_limit_sec": 300}

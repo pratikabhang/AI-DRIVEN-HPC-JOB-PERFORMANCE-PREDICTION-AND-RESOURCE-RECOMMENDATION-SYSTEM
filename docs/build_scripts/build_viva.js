@@ -1,0 +1,77 @@
+const fs = require("fs");
+const L = require("./lib");
+const { D, p, h1, h2, bl, nl, tbl, gap, code, callout, styles, numbering, FONT } = L;
+const { Document, Packer, Paragraph, TextRun, Footer, Header, PageNumber, AlignmentType } = D;
+const t = (a, b, c) => [a, b, c];
+const body = [
+  new Paragraph({ spacing: { after: 80 }, children: [new TextRun({ text: "Presentation and Viva Preparation Guide", font: FONT, size: 40, bold: true, color: "1F3864" })] }),
+  p("AI-Driven HPC Job Performance Prediction and Resource Recommendation System \u2014 C-DAC HPC + AI project  |  Project guide: Dr. Siddhivinayak Kulkarni  |  Team: Akanksha Jadhao, Harshal Wasekar, Kaveri Jarhad, Pratik Abhang, Shubhangi Khavle", { size: 20, color: "444444" }),
+  callout("**Golden rule for the viva:** say exactly what was measured, on what machine, and what was not. The honest limits (one core, deliberate failure sweeps, 20.9 % validation MAPE) are strengths if you explain them first."),
+  h1("1. Ten-minute presentation plan"),
+  tbl(["Slides", "Minutes", "Who (suggested)", "Key message"], [
+    ["1\u20133 Title, problem, loop", "1.5", "Member 1", "Users guess; we predict, recommend, submit, measure, compare, improve"], ["4\u20135 Architecture, benchmarks", "1.5", "Member 2", "Six layers; seq/OpenMP/MPI give identical checksums"],
+    ["6\u20138 Dataset, runtime model, risk model", "2.5", "Member 3", "318 real runs; log-linear model; failure classifier + honest caveats"], ["9\u201310 Recommendation, SLURM", "1.5", "Member 4", "Constrained search with reasons; real sbatch job 7.3 % error"],
+    ["11\u201313 Dashboard, feedback, scaling", "1.5", "Member 5 (Harshal)", "Pages/API; gated retraining; flat speedup because 1 core"], ["14\u201317 Testing, limits, demo, close", "1.5", "Member 1", "271 tests; limits; six-step demo; closing line"]], [2600, 900, 1800, 3726], { size: 16 }),
+  p("Speaker notes are already inside the PPTX (Notes view). Practise with a timer; the demo (6 steps) needs 3\u20134 minutes extra."),
+  h1("2. Demo checklist"),
+  h2("Before (10 minutes earlier)"),
+  ...bl(["`cd hpc-ai-advisor && source .venv/bin/activate && make check` \u2192 must print \u201cenvironment OK\u201d.", "Models exist? `make evaluate`. If not: `make dataset && make train`. Graphs: `make report`.",
+    "Real scheduler: `sinfo` shows the node idle (else `make slurm-setup`); set `[scheduler] mode = \"slurm\"` in config/config.toml. Otherwise use `local` and **say so**.", "`make run`; open http://127.0.0.1:5000; keep a second terminal with `watch squeue` and a third for logs.", "Have screenshots/ and a recorded run as a backup."]),
+  h2("During \u2014 the six steps"),
+  ...nl(["Advisor page: OpenMP, n = 1024, 1 core, 1 GB. Try `abc` first to show validation.", "Predict & recommend: point at the **source badge** (trained model / baseline / fallback) and the **risk source** (trained / HEURISTIC).", "Candidate table: excluded rows in red with reasons; read the explanation sentence.",
+    "Submit recommended job; job page auto-refreshes PENDING \u2192 RUNNING \u2192 COMPLETED.", "Show `squeue` and `jobs/hpcadv_*.out` (JOBINFO, RESULT, TIMEV lines).", "Actual vs predicted: error %; mention the row appended to data/raw/feedback_runs.csv; `make retrain` is skipped until \u2265 20 new rows (gate)."]),
+  h2("Command cheat sheet"),
+  ...code("make build            # compile seq / OpenMP / MPI\nmake dataset-quick     # real benchmark matrix (~8 min)\nmake dataset && make train && make evaluate && make report\nmake run               # dashboard\nmake test              # 144 tests          make acceptance   # PASS / NOT MET table\npython -m hpcadvisor.cli recommend --app matmul_omp --size 1024 --auto-impl\npython -m hpcadvisor.cli collect --profile quick --mode slurm --allow-oversubscribe"),
+  h1("3. Numbers to remember"),
+  tbl(["Item", "Value"], [["Measured rows / failures", "318 / 77 (241 SUCCESS, 41 TIMEOUT, 36 OUT_OF_MEMORY); plus 30 real sbatch runs"], ["Runtime model", "log-linear; CV MAPE 12.8 %, unseen sizes 14.7 %, fixed validation 20.9 % (MAE 3 ms)"],
+    ["Baselines", "dummy 1629 %, formula n\u00b3/p 56.6 %, Random Forest 43.1 % (CV)"], ["Risk model", "Random Forest: recall 0.93, precision 0.96, F1 0.95 (CV); validation F1 0.93"], ["Latency", "predict 35 ms, recommend 75 ms, training 16 s + 2.3 s"],
+    ["Real job example", "predicted 0.480 s, actual 0.518 s, error 7.3 % (SLURM job 39)"], ["Tests", "271 tests, all pass (~80 s); ruff clean"], ["Machine", "Ubuntu 24.04, 1 vCPU, 3.9 GB, GCC 13.3, Open MPI 4.1.6, SLURM 23.11.4"],
+    ["Code size", "C 318 lines, Python 3310, tests 1073, templates 117, SQL 140"]], [2800, 6226], { size: 16 }),
+  h1("4. Viva questions with model answers"),
+  ...[
+    ["Why matrix multiplication?", "Known cost 2n\u00b3, regular, easy to verify, well-known OpenMP/MPI forms. The contribution is the pipeline, not the kernel."],
+    ["Speedup, efficiency, Karp\u2013Flatt?", "S = T(1)/T(p); E = S/p; e = (1/S \u2212 1/p)/(1 \u2212 1/p). Here T(1) is the sequential run of the same n; p = threads or MPI processes."],
+    ["Why is your speedup about 1?", "The build machine has one physical core, so 2 and 4 workers are oversubscribed and flagged. That is physics, not a bug. The full matrix (`make dataset-full`) is ready for \u2265 8 cores."],
+    ["Why does MPI need more memory?", "Matrix B is copied to every rank: (p+4)\u00b7n\u00b2 doubles in total versus 3\u00b7n\u00b2 for OpenMP."],
+    ["Why predict log runtime?", "Runtime grows like n\u00b3; the log makes it linear and errors relative; a linear model can then extrapolate."],
+    ["Why can\u2019t Random Forest extrapolate?", "A tree predicts an average of training values. Our test (train \u2264 1024, test 1536/2048) gave 79.8 % MAPE for RF versus 14.7 % for the log-linear model."],
+    ["How did you prevent data leakage?", "Repeated runs of one (application, size) never straddle train/test: grouped CV; plus a fixed hash-based set of validation groups never used for fitting; warm-ups excluded."],
+    ["Your validation MAPE is 20.9 %. Why?", "The validation groups are mostly runs of 1\u201370 ms where start-up jitter is large relative to the time; MAE is 3 ms. CV (12.8 %) and unseen-size (14.7 %) meet the target. I report the miss instead of hiding it."],
+    ["Are risk probabilities calibrated?", "No. Calibration was not evaluated; they are scores mapped to LOW/MEDIUM/HIGH. The classifier is a Random Forest with balanced class weights."],
+    ["Where do failures come from?", "Real runs: memory-limited (prlimit \u2013\u2013data) and time-limited (kill) sweeps. Not invented. They are deliberate, so near-deterministic; organic failure prediction is future work."],
+    ["What if there are no failures?", "The classifier refuses to train (minimum 15 per class), and the UI shows a labelled HEURISTIC risk."],
+    ["Local, SLURM and mock modes?", "Recorded per job. slurm = real sbatch; local = direct run; mock = simulated for tests only, shown with a banner and never added to training data."],
+    ["Why no sacct?", "sacct needs slurmdbd + MariaDB, not enabled in the sandbox (steps are in docs/05). The advisor falls back to scontrol, the program\u2019s RESULT line and /usr/bin/time; `measurement_source` records which."],
+    ["How is command injection prevented?", "Allow-listed application names, strict numeric parsing, fixed script template, SLURM commands allow-listed with shell=False and numeric job ids. Tests include `matmul_omp; rm -rf /`."],
+    ["What is CSRF and how do you handle it?", "A cross-site forged request. Forms carry a session token; the JSON API accepts only application/json, which browsers cannot send cross-site without a CORS pre-flight."],
+    ["How is wall time chosen?", "max(1.5 \u00d7 prediction, upper estimate) + 30 s, rounded up to whole minutes (SLURM granularity)."],
+    ["What does the recommender optimise?", "Fastest candidate with efficiency \u2265 70 % subject to risk \u2264 0.30, deadline, memory budget and core limits; or fastest / cheapest goals. It explains exclusions."],
+    ["How does retraining stay safe?", "Needs \u2265 20 new rows; the candidate must not be worse than the active model on the same fixed validation groups; failures keep the old model; predictions are immutable."],
+    ["Amdahl vs Gustafson?", "Fixed-size versus scaled-size speedup. Weak scaling keeps n\u00b3/p constant, so n \u221d p^(1/3)."],
+    ["Why /usr/bin/time?", "A child\u2019s ru_maxrss inherits the parent\u2019s high-water mark; the wrapper gives true peak RSS and works without accounting."],
+    ["What would you do with a GPU?", "Compile matmul_cuda.cu (provided, unverified), add gpu = 1 rows including transfer time, compare, and extend the recommender. We make no GPU claim now."],
+    ["Limitations?", "One machine and one application, small dataset, one core, deliberate failure labels, no queue-time prediction, no GPU/OpenVINO run."],
+    ["What is the novelty over the literature?", "Same idea as history-based runtime prediction [2\u20135] at a teachable scale, plus risk flag, constrained recommendation, script generation, real SLURM loop and feedback with a gate."],
+    ["What would you do next?", "Run the full matrix on a multi-core node, retrain, add applications and hardware features, prediction intervals, an Open OnDemand plug-in."],
+  ].flatMap(([q, a], i) => [new Paragraph({ keepNext: true, spacing: { before: 100, after: 40 }, children: [new TextRun({ text: `Q${i + 1}. ${q}`, bold: true, font: FONT, size: 21, color: "1F3864" })] }), p(a, { after: 60 })]),
+  h1("5. Likely traps and how to answer"),
+  tbl(["Examiner says", "Answer"], [["\u201cYour model is 95 % accurate.\u201d", "That is the failure classifier\u2019s CV F1 on deliberately produced failures; runtime error is 12.8\u201320.9 % MAPE depending on the test. Different measures."], ["\u201cShow me scaling on 8 cores.\u201d", "Not on this machine. Here is the full matrix and the plots marked oversubscribed; on 8 cores run `make dataset-full`."],
+    ["\u201cIs the dataset real?\u201d", "Yes: 318 measured rows from our C programs; synthetic and mock data are separate and excluded from training."], ["\u201cDid you run CUDA?\u201d", "No. The source is provided but unverified; no GPU was available and we claim nothing."], ["\u201cDoes it work on a real cluster?\u201d", "The SLURM layer ran on a real single-node SLURM; porting steps for an institutional cluster are in docs/05, without assuming access."]], [3000, 6026], { size: 16 }),
+  h1("6. Last-minute checklist"),
+  ...bl(["Laptop charged; project unzipped; `make check` OK; browser tab ready.", "PPTX opens (and the PDF copy as backup).", "Everyone knows their slides and the 6 numbers above.", "Placeholders filled before submission: guide name, centre, batch, Harshal\u2019s PRN and e-mail."]),
+];
+body.push(h1("7. Additional questions: merged release 1.2"), tbl(["Question", "Short, honest answer"], [
+  ["Which node does what?", "masternode: slurmctld, munge, NFS server, dashboard, code, database, models. worknode1-3: slurmd, munge, NFS client, Open MPI; SLURM starts the jobs there; nothing is done by hand on them."],
+  ["How do you know a node is connected?", "SLURM reports a usable state AND a TCP connection to the node's slurmd port succeeds. A stopped slurmd is therefore detected immediately, even while SLURM still shows the node idle."],
+  ["Was it tested on the real four machines?", "The live features were verified on one machine emulating a controller and three workers (real SLURM, munge, Open MPI). The physical cluster is verified with hpcadv doctor --cluster at the site; network speed is not covered by the emulation."],
+  ["How can the advisor work for any application?", "A JSON spec describes how to start the program; real profiling runs are chosen by design of experiments with active learning; the measured cross-validated error is shown with every prediction."],
+  ["What is the green part and how reliable is it?", "Green Algorithms estimate: energy = runtime x (cores x TDP x usage + memory power) x PUE; carbon = energy x grid intensity. It is an estimate and the grid intensity must be set for the user's location."],
+  ["Why is my job stuck - how does the system answer?", "It translates the SLURM reason into plain words and compares the request with the cluster (cores or memory per node, connected nodes) and states the action to take."],
+  ["How do you keep versions identical on all nodes?", "scripts/sync_versions.sh installs the master's exact package versions on every worker; run_all.sh does it as a step; hpcadv doctor --cluster and the Versions page verify it."],
+  ["Is it ready to sell?", "Technically deployable (installer, systemd, TLS config, backup). It is MIT licensed, so commercial use is allowed; licensing and IP terms must be checked with the institute and a lawyer; accuracy must be measured on the customer's own cluster (docs/15)."],
+  ["What are the limits?", "Models trained on a one-core build machine are reference models; container files and slurmdbd accounting were not tested; CUDA is not compiled; the physical cluster needs its own acceptance run."]], [3100, 5926], { size: 15 }));
+const doc = new Document({ creator: "Project team", title: "Presentation and Viva Preparation Guide", styles, numbering, sections: [{
+  properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1200, bottom: 1100, left: 1440, right: 1440 } } },
+  footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: "Page ", font: FONT, size: 16, color: "555555" }), new TextRun({ children: [PageNumber.CURRENT], font: FONT, size: 16, color: "555555" })] })] }) },
+  children: body }] });
+Packer.toBuffer(doc).then((b) => { fs.writeFileSync("/home/claude/build_docs/out/Viva_and_Presentation_Prep.docx", b); console.log("viva docx ok"); });

@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<div class="card"><h1>Report - job #{{ job.id }}</h1>
+<h2>Input</h2><p>{{ job.application }}, n={{ job.input_size }}, {{ job.cpu_cores }} core(s), {{ job.memory_gb }} GB, time limit {{ job.time_limit_sec }} s, mode {{ job.execution_mode }}</p>
+{% if rec %}<h2>Recommendation</h2><p>{{ rec.explanation }}</p>{% endif %}
+<h2>Prediction</h2>{% if pred %}<p>{{ '%.3f'|format(pred.predicted_runtime_sec) }} s ({{ pred.source }}, {{ pred.runtime_model_version }}); risk {{ pred.risk_level }} ({{ pred.risk_source }})</p>{% endif %}
+<h2>Actual</h2>{% if res %}<p>state {{ res.state }}, runtime {{ res.actual_runtime_sec }} s, peak memory {{ res.max_rss_gb }} GB, error {{ '%.2f'|format(res.pct_error) if res.pct_error is not none else 'n/a' }} %</p>{% else %}<p>not finished</p>{% endif %}
+<h2>Script</h2><pre>{{ job.script_text }}</pre></div>{% endblock %}

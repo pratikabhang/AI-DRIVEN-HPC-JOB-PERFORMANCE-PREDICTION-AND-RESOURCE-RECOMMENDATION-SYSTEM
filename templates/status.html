@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}<div class="card"><h1>System status &amp; diagnostics</h1>
+<table><tr><th>CPU</th><td>{{ hw.cpu_model }} - {{ hw.physical_cores }} physical / {{ hw.logical_cpus }} logical</td></tr><tr><th>RAM</th><td>{{ hw.memory_gb }} GB (advisor budget {{ hw.max_memory_gb }} GB, max cores {{ hw.max_cores }})</td></tr>
+{% if hw.cluster %}<tr><th>Cluster</th><td>{{ hw.nodes }} compute node(s) ({{ hw.node_names|join(', ') }}) &times; {{ hw.cores_per_node }} cores, {{ hw.node_memory_gb }} GB RAM per node; per-node request limit {{ hw.max_node_memory_gb }} GB; partition {{ hw.partition or '(default)' }}; MPI placement {{ hw.placement }}{% for n in hw.notes %}<br><span class="muted">warning: {{ n }}</span>{% endfor %}</td></tr>{% endif %}
+<tr><th>GPU</th><td>detected: {{ hw.gpu_detected }}; usable by advisor: {{ hw.gpu_available }}</td></tr><tr><th>OS / Python</th><td>{{ os_name }} / {{ py }}</td></tr>
+<tr><th>Database</th><td>schema v{{ db_ver }}, integrity {{ integrity }}</td></tr><tr><th>SLURM usable</th><td>{{ slurm_ok }}</td></tr>
+<tr><th>Tools</th><td>{% for t, ok in tools.items() %}<span class="badge {{ 'b-LOW' if ok else 'b-HIGH' }}">{{ t }}</span> {% endfor %}</td></tr>
+<tr><th>Benchmarks</th><td>{% for t, ok in bins.items() %}<span class="badge {{ 'b-LOW' if ok else 'b-HIGH' }}">{{ t }}</span> {% endfor %}</td></tr>
+<tr><th>Models</th><td>runtime: {{ st.runtime.version if st.runtime else 'none' }}, risk: {{ st.risk.version if st.risk else 'none (heuristic)' }}</td></tr></table></div>{% endblock %}

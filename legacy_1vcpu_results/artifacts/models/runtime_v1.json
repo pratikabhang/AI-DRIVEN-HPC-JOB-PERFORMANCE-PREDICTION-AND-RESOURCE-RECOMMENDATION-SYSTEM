@@ -1,0 +1,185 @@
+{
+  "kind": "runtime",
+  "version": "v1",
+  "algorithm": "linear_log",
+  "is_baseline": false,
+  "trained_at": "2026-10-13T07:18:23+00:00",
+  "random_seed": 42,
+  "sklearn_version": "1.8.0",
+  "data_hash": "78f4aa1b36b2966437bad5ce90cc6d9f0c96fc13ce04cd671bc35b489466255f",
+  "features": [
+    "application",
+    "log_n",
+    "log_workers",
+    "threads",
+    "mpi_processes",
+    "oversub_ratio",
+    "memory_gb",
+    "est_mem_gb",
+    "mem_ratio",
+    "gpu"
+  ],
+  "n_train": 196,
+  "n_validation": 45,
+  "n_usable_total": 241,
+  "train_size_range": [
+    128,
+    2048
+  ],
+  "train_groups": 25,
+  "validation_groups": 5,
+  "cv_metrics": {
+    "dummy_mean_log": {
+      "n": 196,
+      "mae": 1.1110527706463333,
+      "rmse": 2.0041771575107936,
+      "mape": 1629.4311583114545,
+      "r2": -0.2879430930009861,
+      "r2_log": -0.14718888431737587
+    },
+    "formula_n3_over_p": {
+      "n": 196,
+      "mae": 0.6425532882958503,
+      "rmse": 1.299839929126345,
+      "mape": 56.598367475601165,
+      "r2": 0.4582434062257269,
+      "r2_log": 0.8741912687664743
+    },
+    "linear_log": {
+      "n": 196,
+      "mae": 0.1695170333306708,
+      "rmse": 0.488831553627656,
+      "mape": 12.82771051351025,
+      "r2": 0.92337986350066,
+      "r2_log": 0.9930717347977368
+    },
+    "random_forest": {
+      "n": 196,
+      "mae": 0.30212950159416413,
+      "rmse": 0.8388893436784188,
+      "mape": 43.090435651981245,
+      "r2": 0.7743507919072783,
+      "r2_log": 0.9373402053181096
+    }
+  },
+  "validation_metrics": {
+    "dummy_mean_log": {
+      "n": 45,
+      "mae": 0.3053533603708743,
+      "rmse": 0.3061893418279729,
+      "mape": 18438.309976923127,
+      "r2": -182.38200049061734,
+      "r2_log": -5.752358228811661
+    },
+    "formula_n3_over_p": {
+      "n": 45,
+      "mae": 0.010607211024305554,
+      "rmse": 0.01918694380425902,
+      "mape": 62.32470309904692,
+      "r2": 0.27990768713235514,
+      "r2_log": 0.8443458629269309
+    },
+    "linear_log": {
+      "n": 45,
+      "mae": 0.003472361103380623,
+      "rmse": 0.005656434964630799,
+      "mape": 20.912574941273085,
+      "r2": 0.9374161661983448,
+      "r2_log": 0.9785980709391457
+    },
+    "random_forest": {
+      "n": 45,
+      "mae": 0.008934541753815193,
+      "rmse": 0.01330875584957773,
+      "mape": 84.14749654151406,
+      "r2": 0.6535412903693709,
+      "r2_log": 0.8516685632237676
+    }
+  },
+  "extrapolation_metrics": {
+    "dummy_mean_log": {
+      "n": 63,
+      "mae": 3.2465796494029933,
+      "rmse": 3.710428988497254,
+      "mape": 97.94312065752197,
+      "r2": -3.266274191552329,
+      "r2_log": -60.03394002827553
+    },
+    "formula_n3_over_p": {
+      "n": 63,
+      "mae": 1.61850161904762,
+      "rmse": 2.1837925066891932,
+      "mape": 45.11433580371239,
+      "r2": -0.47782584744097734,
+      "r2_log": -0.9581985128776125
+    },
+    "linear_log": {
+      "n": 63,
+      "mae": 0.554899902890588,
+      "rmse": 0.8802987875873348,
+      "mape": 14.73603392208786,
+      "r2": 0.7598620921002679,
+      "r2_log": 0.8841091852486078
+    },
+    "random_forest": {
+      "n": 63,
+      "mae": 2.7832085943864366,
+      "rmse": 3.310629409272842,
+      "mape": 79.77817957507698,
+      "r2": -2.3964220575005166,
+      "r2_log": -11.025462504121826
+    },
+    "_test_sizes": [
+      1536,
+      2048
+    ],
+    "_train_max_size": 1024
+  },
+  "selected_by": "lowest grouped-CV MAPE on the training groups",
+  "log_residual_sigma": 0.16732471455543804,
+  "upper_bound": "pred * exp(1.2816 * sigma) (approx. 90th percentile, NOT calibrated)",
+  "rf_best_params": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "criterion": "squared_error",
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 200,
+    "n_jobs": 1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "rf_feature_importance": {
+    "cat__application_matmul_mpi": 0.00010997611043840078,
+    "cat__application_matmul_omp": 0.0007125478493512625,
+    "cat__application_matmul_seq": 0.00018920816684897472,
+    "num__log_n": 0.8864821886444098,
+    "num__log_workers": 0.0005515281226721423,
+    "num__threads": 0.00043041193283897984,
+    "num__mpi_processes": 0.0009300626723942808,
+    "num__oversub_ratio": 0.0005056699156039296,
+    "num__memory_gb": 0.0003972242883554406,
+    "num__est_mem_gb": 0.05821974867585289,
+    "num__mem_ratio": 0.05147143362123401,
+    "num__gpu": 0.0
+  },
+  "data_origin_counts": {
+    "measured": 241
+  },
+  "trained_on_synthetic": false,
+  "train_seconds": 15.8,
+  "limitations": [
+    "valid only for the machine the data was measured on",
+    "tree models cannot predict outside the training size range (linear fallback is used)",
+    "validation groups are held out and never used for fitting"
+  ]
+}

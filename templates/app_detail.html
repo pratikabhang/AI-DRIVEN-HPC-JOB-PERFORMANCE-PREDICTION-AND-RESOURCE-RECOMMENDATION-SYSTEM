@@ -1,0 +1,53 @@
+{% extends "base.html" %}{% block title %}{{ ov.spec.name }}{% endblock %}
+{% block content %}
+{% set sp = ov.spec %}{% set c = ov.campaign %}
+<h2>{{ sp.name }} <span class="badge blue">{{ sp.parallelism }}</span></h2>
+<p class="muted">{{ sp.description }}</p>
+<div class="row">
+<div class="card"><h3>Specification</h3>
+<p><code>{{ sp.command|join(' ') }}</code></p>
+<table class="compact"><tr><th>input</th><th>range</th><th>role</th></tr>
+{% for p in sp.params %}<tr><td>{{ p.name }}</td><td>{% if p.numeric %}{{ p.min }} &ndash; {{ p.max }} ({{ p.scale }}){% else %}{{ p.choices|join(', ') }}{% endif %}</td><td>{{ p.role }}</td></tr>{% endfor %}</table>
+<p class="muted">{{ hw_space }} resource combination(s) (ranks &times; threads) on this hardware.</p></div>
+<div class="card"><h3>Runs</h3>
+<p><b>{{ ov.counts.get('SUCCESS',0) }}</b> successful &middot; {{ ov.counts.total - ov.counts.get('SUCCESS',0) }} failed / timed out</p>
+{% if model %}
+<h3>Model v{{ model.version }} <span class="badge {{ 'high' if model.metrics.cv_mdape<=10 else ('medium' if model.metrics.cv_mdape<=20 else 'low') }}">{{ model.metrics.algo }}</span></h3>
+<table class="compact">
+<tr><td>median error (cross-validated)</td><td><b>{{ '%.1f'|format(model.metrics.cv_mdape) }}%</b></td></tr>
+<tr><td>mean error (MAPE)</td><td>{{ '%.1f'|format(model.metrics.cv_mape) }}%</td></tr>
+<tr><td>90th percentile error</td><td>{{ '%.1f'|format(model.metrics.cv_p90) }}%</td></tr>
+{% if model.metrics.extrap_mape is not none %}<tr><td>error on the largest 30% of inputs (trained on the rest)</td><td>{{ '%.1f'|format(model.metrics.extrap_mape) }}%</td></tr>{% endif %}
+<tr><td>trained on</td><td>{{ model.b.n_rows }} runs</td></tr>
+<tr><td>memory model</td><td>{{ 'yes' if model.b.memory else 'no (peak RSS not measured)' }}</td></tr></table>
+<a class="btn" href="{{ url_for('gen.app_advisor', name=sp.name) }}">Get recommendation</a>
+{% else %}<p><span class="badge low">no model</span> Start a profiling campaign to learn this application.</p>{% endif %}</div>
+</div>
+
+<div class="card"><h3>Profiling</h3>
+<form method="post" action="{{ url_for('gen.app_profile', name=sp.name) }}" class="fieldrow">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Target error (%)<input name="target_mape" placeholder="10"></label>
+<label>Max runs<input name="max_runs" placeholder="150"></label>
+<label>Max minutes<input name="max_minutes" placeholder="120"></label>
+<div><br><button class="btn" {{ 'disabled' if ov.running }}>Start profiling campaign</button></div></form>
+{% if ov.running %}<form method="post" action="{{ url_for('gen.app_stop', name=sp.name) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn">Stop</button></form>{% endif %}
+{% if c %}<p id="campaign" data-app="{{ sp.name }}" data-running="{{ 1 if ov.running else 0 }}"><b>Last campaign #{{ c.id }}</b> ({{ c.mode }}): <span id="campaign-msg">{{ c.message }}</span></p>
+<div class="meter"><i id="campaign-bar" data-done="{{ c.done_runs }}" data-max="{{ c.max_runs }}"></i></div>
+<pre class="log" id="campaign-log">{{ c.log }}</pre>{% endif %}
+<p class="muted">The campaign starts with cheap runs, trains, then picks the runs where the model is least certain and widens the input range until the
+target accuracy is reached or the budget is used. Retraining happens automatically as real jobs finish (gated: a new model only replaces the active one if it is not worse on unseen runs).</p>
+<form method="post" action="{{ url_for('gen.app_train', name=sp.name) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn">Retrain from stored runs</button></form></div>
+
+{% if plot %}<div class="card"><h3>Accuracy: predicted vs actual (each point predicted without seeing its own configuration)</h3>{{ plot|safe }}
+<p class="muted">Green &le; 10% error, blue &le; 25%, red above.</p></div>{% endif %}
+{% if model %}<div class="card"><h3>Model comparison</h3><table class="compact"><tr><th>model</th><th>CV MAPE %</th><th>CV median %</th><th>extrapolation %</th><th>selection score</th></tr>
+{% for k,v in model.b.runtime.candidates.items() %}<tr class="{{ 'sel' if k==model.b.runtime.algo }}"><td>{{ k }}</td>
+{% if v.cv_mape is defined %}<td>{{ '%.1f'|format(v.cv_mape) }}</td><td>{{ '%.1f'|format(v.cv_mdape) }}</td><td>{{ '%.1f'|format(v.extrap_mape) if v.extrap_mape is not none else '-' }}</td><td>{{ '%.1f'|format(v.score) }}</td>{% else %}<td colspan="4">{{ v.error }}</td>{% endif %}</tr>{% endfor %}</table>
+<p class="muted">Selection score = average of cross-validated and extrapolation error: models that only interpolate lose when the target job is larger than anything profiled.</p></div>{% endif %}
+<div class="row"><div class="card"><h3>Latest runs</h3><table class="compact"><tr><th>#</th><th>origin</th><th>inputs</th><th>ranks&times;thr</th><th>runtime s</th><th>peak GB</th><th>status</th></tr>
+{% for r in runs %}<tr><td>{{ r.id }}</td><td>{{ r.origin }}</td><td>{{ r.params|tojson }}</td><td>{{ r.ranks }}&times;{{ r.threads }}</td><td>{{ '%.4g'|format(r.runtime_sec) if r.runtime_sec else '-' }}</td><td>{{ '%.3f'|format(r.peak_rss_gb) if r.peak_rss_gb else '-' }}</td><td>{{ r.status }}</td></tr>{% endfor %}</table></div>
+<div class="card"><h3>Jobs</h3>{% if jobs %}<table class="compact"><tr><th>#</th><th>state</th><th>predicted s</th><th>actual s</th><th>error %</th></tr>
+{% for j in jobs %}<tr><td><a href="{{ url_for('gen.gjob', job_id=j.id) }}">{{ j.id }}</a></td><td>{{ j.state }}</td><td>{{ '%.3g'|format(j.runtime_pred) if j.runtime_pred else '-' }}</td><td>{{ '%.3g'|format(j.actual_runtime) if j.actual_runtime else '-' }}</td><td>{{ '%.1f'|format(j.error_pct) if j.error_pct is not none else '-' }}</td></tr>{% endfor %}</table>{% else %}<p class="muted">No jobs yet.</p>{% endif %}</div></div>
+<script src="{{ url_for('static', filename='js/generic.js') }}"></script>
+{% endblock %}

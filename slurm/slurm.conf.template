@@ -1,0 +1,28 @@
+# Minimal slurm.conf for 1 master (controller) + 3 workers.  Used ONLY if you still have to create the SLURM setup;
+# if `sinfo` already lists your workers, keep your own file.   Fill the <...> values, copy the SAME file to
+# /etc/slurm/slurm.conf on all four machines, then restart slurmctld (master) and slurmd (workers).
+# Get CPUs/RealMemory for each worker by running `slurmd -C` on it.
+ClusterName=mycluster
+SlurmctldHost=<master-hostname>
+SlurmUser=slurm
+AuthType=auth/munge
+MpiDefault=none                       # set to pmix if `srun --mpi=list` shows it and you want srun-launched MPI
+ProctrackType=proctrack/cgroup
+TaskPlugin=task/affinity,task/cgroup
+SchedulerType=sched/backfill
+SelectType=select/cons_tres
+SelectTypeParameters=CR_Core_Memory   # memory is a consumable resource -> #SBATCH --mem is honoured
+JobAcctGatherType=jobacct_gather/linux
+AccountingStorageType=accounting_storage/none   # use accounting_storage/slurmdbd for sacct/MaxRSS (docs/10_CLUSTER_GUIDE.md)
+JobCompType=jobcomp/none
+MinJobAge=600                         # finished jobs stay visible to scontrol for 10 min (the advisor's fallback)
+StateSaveLocation=/var/spool/slurmctld
+SlurmdSpoolDir=/var/spool/slurmd
+SlurmctldLogFile=/var/log/slurm/slurmctld.log
+SlurmdLogFile=/var/log/slurm/slurmd.log
+ReturnToService=2
+# --- the compute nodes: RealMemory (MB) MUST be set, the advisor reads it through sinfo ---
+NodeName=<worker1> CPUs=<n> Sockets=<s> CoresPerSocket=<c> ThreadsPerCore=1 RealMemory=<MB> State=UNKNOWN
+NodeName=<worker2> CPUs=<n> Sockets=<s> CoresPerSocket=<c> ThreadsPerCore=1 RealMemory=<MB> State=UNKNOWN
+NodeName=<worker3> CPUs=<n> Sockets=<s> CoresPerSocket=<c> ThreadsPerCore=1 RealMemory=<MB> State=UNKNOWN
+PartitionName=compute Nodes=<worker1>,<worker2>,<worker3> Default=YES MaxTime=INFINITE State=UP

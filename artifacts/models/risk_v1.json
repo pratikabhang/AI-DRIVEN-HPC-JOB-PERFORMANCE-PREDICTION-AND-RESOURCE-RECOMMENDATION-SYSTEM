@@ -1,0 +1,151 @@
+{
+  "kind": "risk",
+  "version": "v1",
+  "algorithm": "random_forest",
+  "is_baseline": false,
+  "trained_at": "2026-10-13T07:18:25+00:00",
+  "random_seed": 42,
+  "sklearn_version": "1.8.0",
+  "data_hash": "78f4aa1b36b2966437bad5ce90cc6d9f0c96fc13ce04cd671bc35b489466255f",
+  "features": [
+    "application",
+    "log_n",
+    "log_workers",
+    "oversub_ratio",
+    "memory_gb",
+    "est_mem_gb",
+    "mem_ratio",
+    "log_mem_ratio",
+    "log_time_limit",
+    "log_time_per_gflop",
+    "gpu"
+  ],
+  "target": "job_failed = 1 when the measured outcome is OUT_OF_MEMORY, TIMEOUT or FAILED; 0 for SUCCESS",
+  "n_train": 231,
+  "n_validation": 87,
+  "n_usable_total": 318,
+  "class_counts": {
+    "failed": 77,
+    "success": 241
+  },
+  "imbalance_ratio": 3.13,
+  "class_weight": "balanced",
+  "cv_metrics": {
+    "dummy_prior": {
+      "n": 231,
+      "positives": 56,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "accuracy": 0.7575757575757576,
+      "roc_auc": 0.44887755102040816,
+      "tn": 175,
+      "fp": 0,
+      "fn": 56,
+      "tp": 0
+    },
+    "logistic_regression": {
+      "n": 231,
+      "positives": 56,
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1": 0.8888888888888888,
+      "accuracy": 0.9393939393939394,
+      "roc_auc": 0.9836734693877551,
+      "tn": 161,
+      "fp": 14,
+      "fn": 0,
+      "tp": 56
+    },
+    "random_forest": {
+      "n": 231,
+      "positives": 56,
+      "precision": 0.9629629629629629,
+      "recall": 0.9285714285714286,
+      "f1": 0.9454545454545454,
+      "accuracy": 0.974025974025974,
+      "roc_auc": 0.9983673469387755,
+      "tn": 173,
+      "fp": 2,
+      "fn": 4,
+      "tp": 52
+    }
+  },
+  "validation_metrics": {
+    "dummy_prior": {
+      "n": 87,
+      "positives": 21,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "accuracy": 0.7586206896551724,
+      "roc_auc": 0.5,
+      "tn": 66,
+      "fp": 0,
+      "fn": 21,
+      "tp": 0
+    },
+    "logistic_regression": {
+      "n": 87,
+      "positives": 21,
+      "precision": 0.7272727272727273,
+      "recall": 0.7619047619047619,
+      "f1": 0.7441860465116279,
+      "accuracy": 0.8735632183908046,
+      "roc_auc": 0.9170274170274171,
+      "tn": 60,
+      "fp": 6,
+      "fn": 5,
+      "tp": 16
+    },
+    "random_forest": {
+      "n": 87,
+      "positives": 21,
+      "precision": 0.9090909090909091,
+      "recall": 0.9523809523809523,
+      "f1": 0.9302325581395349,
+      "accuracy": 0.9655172413793104,
+      "roc_auc": 0.9967532467532467,
+      "tn": 64,
+      "fp": 2,
+      "fn": 1,
+      "tp": 20
+    }
+  },
+  "heuristic_rules_metrics": {
+    "n": 318,
+    "positives": 77,
+    "precision": 1.0,
+    "recall": 0.935064935064935,
+    "f1": 0.9664429530201343,
+    "accuracy": 0.9842767295597484,
+    "roc_auc": 0.9675324675324675,
+    "tn": 241,
+    "fp": 0,
+    "fn": 5,
+    "tp": 72
+  },
+  "selected_by": "highest grouped-CV F1 (failure class)",
+  "calibrated": false,
+  "probability_note": "scores are NOT calibrated probabilities (calibration not evaluated)",
+  "rf_feature_importance": {
+    "cat__application_matmul_mpi": 0.007080149840724921,
+    "cat__application_matmul_omp": 0.004354842002895701,
+    "cat__application_matmul_seq": 0.0020853718383161087,
+    "num__log_n": 0.09030065765617691,
+    "num__log_workers": 0.013994315070172464,
+    "num__oversub_ratio": 0.01433372681953002,
+    "num__memory_gb": 0.0639051403018803,
+    "num__est_mem_gb": 0.06939193382203523,
+    "num__mem_ratio": 0.20184591531377988,
+    "num__log_mem_ratio": 0.1471285510341836,
+    "num__log_time_limit": 0.1538397815737768,
+    "num__log_time_per_gflop": 0.23173961472652815,
+    "num__gpu": 0.0
+  },
+  "data_origin_counts": {
+    "measured": 318
+  },
+  "trained_on_synthetic": false,
+  "train_seconds": 2.27
+}

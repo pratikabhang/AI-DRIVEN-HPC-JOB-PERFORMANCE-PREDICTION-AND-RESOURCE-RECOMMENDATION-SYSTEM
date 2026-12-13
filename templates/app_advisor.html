@@ -1,0 +1,42 @@
+{% extends "base.html" %}{% block title %}Advisor: {{ spec.name }}{% endblock %}
+{% block content %}
+<h2>Recommend resources: <a href="{{ url_for('gen.app_detail', name=spec.name) }}">{{ spec.name }}</a></h2>
+{% if not has_model %}<div class="alert warn">No trained model yet. <a href="{{ url_for('gen.app_detail', name=spec.name) }}">Profile the application</a> first.</div>{% endif %}
+{% for e in errors %}<div class="alert bad">{{ e }}</div>{% endfor %}
+<form method="post" class="card"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="fieldrow">
+{% for p in spec.params %}
+ <label>{{ p.name }}{% if p.description %} <span class="muted">({{ p.description }})</span>{% endif %}
+ {% if p.numeric %}<input name="v_{{ p.name }}" value="{{ form['v_' ~ p.name] }}"><span class="muted">profiled range {{ p.min }}&ndash;{{ p.max }}</span>
+ {% else %}<select name="v_{{ p.name }}">{% for c in p.choices %}<option {{ 'selected' if form['v_' ~ p.name]==c }}>{{ c }}</option>{% endfor %}</select>{% endif %}</label>
+{% endfor %}
+ <label>Goal<select name="goal">{% for g in ['balanced','fastest','cheapest','greenest'] %}<option {{ 'selected' if form.goal==g }}>{{ g }}</option>{% endfor %}</select></label>
+ <label>Deadline (s, optional)<input name="deadline" value="{{ form.deadline }}"></label>
+ <label>Max failure risk (%, optional)<input name="risk" value="{{ form.risk }}" placeholder="10"></label>
+</div><button class="btn" {{ 'disabled' if not has_model }}>Predict &amp; recommend</button></form>
+
+{% if res %}{% set b = res.best %}
+<div class="row">
+<div class="card"><h3>Predicted runtime</h3>{% if b %}<div class="big">{{ '%.4g'|format(b.runtime) }} s</div>
+<p>90% interval <b>{{ '%.3g'|format(b.lower) }} &ndash; {{ '%.3g'|format(b.upper) }} s</b></p>
+<p><span class="badge {{ b.confidence }}">confidence {{ b.confidence }}</span> <span class="muted">{{ b.confidence_reason }}</span></p>
+<p class="muted">model v{{ b.model_version }} ({{ b.source }}), trained on {{ res.n_train }} runs</p>{% else %}<div class="big">-</div>{% endif %}</div>
+<div class="card"><h3>Failure risk</h3>{% if b %}<div class="big">{{ '%.1f'|format(b.risk*100) }}%</div><p class="muted">P(time limit) {{ '%.1f'|format(b.p_time*100) }}% &middot; P(memory) {{ '%.1f'|format(b.p_mem*100) }}%<br>from the model's own cross-validated error distribution</p>{% endif %}</div>
+<div class="card"><h3>Recommendation</h3>{% if b %}<div class="big">{{ b.workers }} core(s)</div>
+<p>{{ b.ranks }} rank(s) &times; {{ b.threads }} thread(s) on {{ b.nodes }} node(s)<br>memory <b>{{ b.mem_per_node_gb }} GB</b> per node &middot; wall time <b>{{ '%.0f'|format(b.wall_sec) }} s</b></p>{% else %}<div class="big">none</div>{% endif %}</div>
+{% if b %}<div class="card"><h3>Carbon footprint</h3><div class="big">{{ '%.3g'|format(b.carbon_g) }} g</div>
+<p>{{ '%.3g'|format(b.energy_kwh*1000) }} Wh &middot; range {{ '%.3g'|format(b.carbon_lower_g) }}&ndash;{{ '%.3g'|format(b.carbon_upper_g) }} g CO2e
+{% if res.green %}<br><span class="muted">{{ '%.0f'|format(res.green.saving_vs_fastest_pct) }}% less than the fastest valid configuration &middot; {{ '%.0f'|format(res.green.extra_vs_greenest_pct) }}% above the greenest ({{ res.green.greenest.workers }} core(s))</span>{% endif %}</p></div>{% endif %}
+</div>
+{% for w in res.warnings %}<div class="alert warn">{{ w }}</div>{% endfor %}
+<div class="card"><h3>Why this recommendation?</h3><p>{{ res.explanation }}</p>{{ svg|safe }}</div>
+<div class="card"><h3>All candidates</h3><table class="compact"><tr><th>ranks</th><th>threads</th><th>cores</th><th>nodes</th><th>GB/node</th><th>runtime s</th><th>interval</th><th>risk</th><th>efficiency</th><th>CO2e g</th><th>decision</th></tr>
+{% for c in res.candidates %}<tr class="{{ 'sel' if b and c.ranks==b.ranks and c.threads==b.threads else ('excl' if c.excluded) }}"><td>{{ c.ranks }}</td><td>{{ c.threads }}</td><td>{{ c.workers }}</td><td>{{ c.nodes }}</td><td>{{ c.mem_per_node_gb }}</td><td>{{ '%.4g'|format(c.runtime) }}</td><td>{{ '%.3g'|format(c.lower) }}&ndash;{{ '%.3g'|format(c.upper) }}</td><td>{{ '%.1f'|format(c.risk*100) }}%</td><td>{{ '%.0f'|format(c.efficiency*100) }}%</td><td>{{ '%.3g'|format(c.carbon_g) }}</td>
+<td>{% if b and c.ranks==b.ranks and c.threads==b.threads %}<b>selected</b>{% elif c.excluded %}{{ c.excluded|join('; ') }}{% else %}valid{% endif %}</td></tr>{% endfor %}</table></div>
+{% if b %}<div class="card"><h3>Generated SLURM script</h3><pre class="log">{{ script }}</pre>
+<form method="post" action="{{ url_for('gen.app_submit', name=spec.name) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% for p in spec.params %}<input type="hidden" name="v_{{ p.name }}" value="{{ res['values'][p.name] }}">{% endfor %}
+<input type="hidden" name="ranks" value="{{ b.ranks }}"><input type="hidden" name="threads" value="{{ b.threads }}">
+<button class="btn">Submit this job</button> <span class="muted">The prediction is stored before the run and compared with the measurement afterwards.</span></form></div>{% endif %}
+{% endif %}
+{% endblock %}

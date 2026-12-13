@@ -1,0 +1,4 @@
+{"name": "montecarlo_pi", "description": "Monte-Carlo pi (OpenMP). Embarrassingly parallel, negligible memory.",
+ "command": ["build/examples/montecarlo_pi", "{millions}"], "parallelism": "openmp",
+ "params": [{"name": "millions", "kind": "int", "min": 20, "max": 4000, "scale": "log", "role": "size", "description": "samples in millions"}],
+ "runtime_regex": "ELAPSED_SEC=([0-9.eE+-]+)", "success_regex": "PI=3\\.1", "profile_time_limit_sec": 120}

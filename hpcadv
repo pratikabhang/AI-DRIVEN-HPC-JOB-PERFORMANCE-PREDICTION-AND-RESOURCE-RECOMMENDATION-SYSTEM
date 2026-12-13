@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# `hpcadv` command wrapper: runs the advisor's command line from anywhere with the project's own Python environment.
+#   ./hpcadv status | doctor [--cluster] | versions | wizard | watch JOB | predict | recommend | app ... | green ...   (hpcadv --help)
+# run_all.sh links it to /usr/local/bin/hpcadv; manually:  sudo ln -sf "$PWD/hpcadv" /usr/local/bin/hpcadv
+ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+PY="$ROOT/.venv/bin/python"; [ -x "$PY" ] || PY="$(command -v python3)"
+cd "$ROOT" || exit 1                       # relative paths in config/config.toml are resolved from the project root
+export PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
+exec "$PY" -m hpcadvisor.cli "$@"
