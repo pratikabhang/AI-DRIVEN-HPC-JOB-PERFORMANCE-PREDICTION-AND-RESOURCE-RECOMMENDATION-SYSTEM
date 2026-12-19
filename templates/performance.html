@@ -1,3 +1,0 @@
-{% extends "base.html" %}{% block content %}<div class="card"><h1>Performance graphs</h1>
-<p class="mut">Speedup = T_sequential(n) / T(p); efficiency = speedup / p, with p = threads or MPI processes. Ringed markers = oversubscribed (more workers than physical cores): no real scaling can be read from them.</p></div>
-{% for f in figs %}<div class="card"><h2>{{ f[:-4]|replace('_',' ') }}</h2><img class="plot" src="{{ url_for('static', filename='plots/' + f) }}" alt="{{ f }}"></div>{% else %}<div class="card"><p>No figures yet. Run <code>make report</code>.</p></div>{% endfor %}{% endblock %}

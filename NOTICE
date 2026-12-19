@@ -1,8 +1,0 @@
-Green computing module (src/hpcadvisor/green/)
-Implements the operational-emissions methodology of Green Algorithms:
-  Lannelongue, Grealey, Inouye. "Green Algorithms: Quantifying the Carbon Footprint of Computation". Advanced Science, 2021.
-Inspired by the Green Algorithms HPC dashboard (Cambridge Sustainable Computing Lab, GPL-3.0):
-  https://github.com/Cambridge-Sustainable-Computing-Lab/Green-Algorithms-HPCdashboard
-No source code of that project is included; only the published method and its documented configuration concepts
-(TDP per core, PUE, carbon intensity, hardware profile per partition, per user/day aggregation, failed-job emissions)
-were re-implemented. If you copy code from that repository, your combined work must be released under GPL-3.0.

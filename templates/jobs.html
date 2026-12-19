@@ -1,6 +1,0 @@
-{% extends "base.html" %}{% block content %}<div class="card"><h1>Jobs</h1>
-<p class="mut">Execution modes: <b>slurm</b> = real sbatch; <b>local</b> = direct run on this machine (no scheduler); <b>mock</b> = simulated (tests only).</p>
-<div class="table-wrap"><table><tr><th>#</th><th>mode</th><th>sched id</th><th>app</th><th>n</th><th>cores</th><th>state</th><th>predicted s</th><th>actual s</th><th>error %</th><th>submitted</th></tr>
-{% for j in jobs %}<tr><td><a href="{{ url_for('job_detail', job_id=j.id) }}">{{ j.id }}</a></td><td>{{ j.execution_mode }}</td><td>{{ j.scheduler_job_id or '-' }}</td><td>{{ j.application }}</td><td>{{ j.input_size }}</td><td>{{ j.cpu_cores }}</td>
-<td><span class="badge b-{{ j.state }}">{{ j.state }}</span></td><td>{{ '%.3f'|format(j.predicted_runtime_sec) if j.predicted_runtime_sec is not none else '-' }}</td><td>{{ '%.3f'|format(j.actual_runtime_sec) if j.actual_runtime_sec is not none else '-' }}</td>
-<td>{{ '%.1f'|format(j.pct_error) if j.pct_error is not none else '-' }}</td><td>{{ j.submitted_at }}</td></tr>{% else %}<tr><td colspan="11" class="mut">No jobs yet.</td></tr>{% endfor %}</table></div></div>{% endblock %}

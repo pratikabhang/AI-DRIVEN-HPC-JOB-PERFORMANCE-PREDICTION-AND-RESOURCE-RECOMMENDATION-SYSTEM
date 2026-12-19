@@ -1,5 +1,0 @@
-{"name": "stencil2d", "description": "2-D Jacobi heat stencil (OpenMP). Memory-bandwidth bound; cost ~ N^2 x steps.",
- "command": ["build/examples/stencil2d", "{n}", "{steps}"], "parallelism": "openmp",
- "params": [{"name": "n", "kind": "int", "min": 256, "max": 6000, "scale": "log", "role": "size", "description": "grid points per side"},
-            {"name": "steps", "kind": "int", "min": 20, "max": 600, "scale": "log", "role": "size", "description": "sweeps"}],
- "runtime_regex": "ELAPSED_SEC=([0-9.eE+-]+)", "profile_time_limit_sec": 120}

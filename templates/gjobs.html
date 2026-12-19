@@ -1,6 +1,0 @@
-{% extends "base.html" %}{% block title %}Jobs{% endblock %}
-{% block content %}<h2>Jobs of all applications</h2>
-<table class="compact"><tr><th>#</th><th>application</th><th>inputs</th><th>cores</th><th>state</th><th>predicted s</th><th>actual s</th><th>error %</th><th>CO2e g</th><th>submitted</th></tr>
-{% for j in jobs %}<tr><td><a href="{{ url_for('gen.gjob', job_id=j.id) }}">{{ j.id }}</a></td><td>{{ j.app }}</td><td>{{ j.params|tojson }}</td><td>{{ j.ranks }}&times;{{ j.threads }}</td><td>{{ j.state }}</td>
-<td>{{ '%.3g'|format(j.runtime_pred) if j.runtime_pred else '-' }}</td><td>{{ '%.3g'|format(j.actual_runtime) if j.actual_runtime else '-' }}</td><td>{{ '%.1f'|format(j.error_pct) if j.error_pct is not none else '-' }}</td><td>{{ '%.3g'|format(j.carbon_g) if j.carbon_g is not none else '-' }}</td><td>{{ j.ts }}</td></tr>
-{% else %}<tr><td colspan="10">No jobs yet.</td></tr>{% endfor %}</table>{% endblock %}

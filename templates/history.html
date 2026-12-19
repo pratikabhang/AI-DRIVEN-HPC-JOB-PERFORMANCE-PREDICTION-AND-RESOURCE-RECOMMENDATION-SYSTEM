@@ -1,6 +1,0 @@
-{% extends "base.html" %}{% block content %}<div class="card"><h1>Benchmark history</h1>
-<form method="get"><div class="grid"><div><label>Status</label><select name="status"><option value="">all</option>{% for s in statuses %}<option>{{ s }}</option>{% endfor %}</select></div>
-<div><label>Application</label><select name="application"><option value="">all</option>{% for k in APPLICATIONS %}<option>{{ k }}</option>{% endfor %}</select></div></div><button>Filter</button></form></div>
-<div class="card table-wrap"><table><tr><th>run</th><th>origin</th><th>app</th><th>n</th><th>cores</th><th>mem GB</th><th>runtime s</th><th>status</th><th>peak GB</th><th>oversub.</th></tr>
-{% for r in rows %}<tr><td>{{ r.run_id }}</td><td>{{ r.data_origin }}</td><td>{{ r.application }}</td><td>{{ r.input_size }}</td><td>{{ r.cpu_cores }}</td><td>{{ r.memory_gb }}</td><td>{{ '%.4f'|format(r.runtime_sec) if r.runtime_sec is not none else '-' }}</td>
-<td><span class="badge b-{{ r.status }}">{{ r.status }}</span></td><td>{{ '%.4f'|format(r.max_rss_gb) if r.max_rss_gb is not none else '-' }}</td><td>{{ 'yes' if r.oversubscribed else '' }}</td></tr>{% else %}<tr><td colspan="10" class="mut">No benchmark runs imported. Run <code>make dataset</code>.</td></tr>{% endfor %}</table></div>{% endblock %}
